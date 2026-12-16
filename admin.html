@@ -326,6 +326,31 @@ if (message.status === "approved") {
         console.error(error);
         return;
       }
+      
+async function deleteMessage(id) {
+  const confirmed = confirm(
+    "Are you sure you want to permanently delete this post?"
+  );
+
+  if (!confirmed) return;
+
+  dashboardNotice.textContent = "Deleting post...";
+
+  const { error } = await supabaseClient
+    .from("visitor_messages")
+    .delete()
+    .eq("id", id);
+
+  if (error) {
+    dashboardNotice.textContent = "Couldn't delete this post.";
+    console.error("Delete error:", error);
+    return;
+  }
+
+  dashboardNotice.textContent = "Post successfully deleted ♡";
+  await loadMessages();
+}
+
 
       await loadMessages();
       dashboardNotice.textContent =
