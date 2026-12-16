@@ -187,6 +187,14 @@
     </form>
 
     <p id="notice" role="status" aria-live="polite"></p>
+    <button
+  type="button"
+  id="resend-email"
+  class="back"
+  style="border:0;background:none;cursor:pointer;display:none;"
+>
+  Resend confirmation email ♡
+</button>
 
     <a class="back" href="index.html">← Back to the blog</a>
   </main>
@@ -250,8 +258,10 @@
           if (error) throw error;
 
           notice.textContent = data.session
-            ? "Your account is ready! ♡"
-            : "Check your email to confirm your account! ♡";
+  ? "Your account is ready! ♡"
+  : "Check your email to confirm your account! ♡";
+
+resendButton.style.display = data.session ? "none" : "inline-block";
         } else {
           const { error } = await window.blogSupabase.auth.signInWithPassword({
             email,
@@ -271,6 +281,37 @@
         submitButton.disabled = false;
       }
     });
+    const resendButton = document.getElementById("resend-email");
+
+resendButton.addEventListener("click", async () => {
+  const email = document.getElementById("email").value.trim();
+
+  if (!email) {
+    notice.textContent = "Please enter your email address first.";
+    return;
+  }
+
+  resendButton.disabled = true;
+  notice.textContent = "Sending a new confirmation email... ♡";
+
+  try {
+    const { error } = await window.blogSupabase.auth.resend({
+      type: "signup",
+      email: email,
+      options: {
+        emailRedirectTo: "https://mylittlepinkworld.github.io/TheBlog/"
+      }
+    });
+
+    if (error) throw error;
+
+    notice.textContent = "If your account needs confirmation, a new email will be sent. ♡";
+  } catch (error) {
+    notice.textContent = "Something went wrong. Please try again later.";
+  } finally {
+    resendButton.disabled = false;
+  }
+});
   </script>
 </body>
 </html>
