@@ -21,106 +21,84 @@
       <a class="wordmark" href="#home" aria-label="the blog home">the blog<span>☆</span></a>
       <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
       <nav class="navigation" aria-label="Main navigation">
-        <a class="nav-link active" href="#home">home</a>
-        <a class="nav-link" href="#posts">the blog</a>
-        <a class="nav-link" href="#lifestyle">lifestyle</a>
-        <a class="nav-link" href="#about">about</a>
-        <a class="nav-link" href="#contact">contact</a>
+        <a class="nav-link active" href="#home" data-page="home">home</a>
+        <a class="nav-link" href="#blog" data-page="blog">the blog</a>
+        <a class="nav-link" href="#lifestyle" data-page="lifestyle">lifestyle</a>
+        <a class="nav-link" href="#about" data-page="about">about</a>
+        <a class="nav-link" href="#contact" data-page="contact">contact</a>
       </nav>
       <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
 
       <div class="header-hearts" aria-hidden="true">♥ ♥ ♥</div>
     </header>
 
-    <main>
-      <section class="hero" id="home">
-        <div class="hero-glow" aria-hidden="true"></div>
-        <div class="phone-wrap" aria-label="Interactive pink flip phone">
-          <div class="flip-phone" id="flipPhone">
-            <div class="phone-top">
-              <div class="speaker"></div>
-              <div class="screen">
-                <div class="screen-status">
-                  <span>the blog</span>
-                  <span class="signal">▮▮▮　▰</span>
+    <main id="pageContainer">
+      <section class="page-view active" data-view="home" id="home">
+        <section class="hero">
+          <div class="hero-glow" aria-hidden="true"></div>
+          <div class="phone-wrap" aria-label="Decorative pink flip phone">
+            <div class="flip-phone">
+              <div class="phone-top">
+                <div class="speaker"></div>
+                <div class="screen">
+                  <div class="screen-status"><span>the blog</span><span class="signal">▮▮▮　▰</span></div>
+                  <div class="mini-site phone-wallpaper">
+                    <div class="wallpaper-date">MONDAY · 09:41</div>
+                    <div class="wallpaper-logo">the blog<span>☆</span></div>
+                    <div class="wallpaper-message">you know you love it.</div>
+                    <div class="wallpaper-xoxo">xoxo</div>
+                    <div class="wallpaper-heart">♡</div>
+                  </div>
                 </div>
-                <div class="mini-site phone-wallpaper" aria-label="Decorative phone wallpaper">
-                  <div class="wallpaper-date">MONDAY · 09:41</div>
-                  <div class="wallpaper-logo">the blog<span>☆</span></div>
-                  <div class="wallpaper-message">you know you love it.</div>
-                  <div class="wallpaper-xoxo">xoxo</div>
-                  <div class="wallpaper-heart">♡</div>
+                <div class="hinge"></div>
+              </div>
+              <div class="phone-base">
+                <div class="phone-brand">THE BLOG</div>
+                <div class="keypad" aria-hidden="true">
+                  <span class="phone-key"><span>1</span><small></small></span><span class="phone-key"><span>2</span><small>ABC</small></span><span class="phone-key"><span>3</span><small>DEF</small></span>
+                  <span class="phone-key"><span>4</span><small>GHI</small></span><span class="phone-key"><span>5</span><small>JKL</small></span><span class="phone-key"><span>6</span><small>MNO</small></span>
+                  <span class="phone-key"><span>7</span><small>PQRS</small></span><span class="phone-key"><span>8</span><small>TUV</small></span><span class="phone-key"><span>9</span><small>WXYZ</small></span>
+                  <span class="phone-key"><span>*</span><small></small></span><span class="phone-key"><span>0</span><small>+</small></span><span class="phone-key"><span>#</span><small></small></span>
                 </div>
-              </div>
-              <div class="hinge"></div>
-            </div>
-            <div class="phone-base">
-              <div class="phone-brand">THE BLOG</div>
-              <div class="keypad" aria-label="Phone keypad">
-                <span class="phone-key" aria-hidden="true"><span>1</span><small></small></span>
-                <span class="phone-key" aria-hidden="true"><span>2</span><small>ABC</small></span>
-                <span class="phone-key" aria-hidden="true"><span>3</span><small>DEF</small></span>
-                <span class="phone-key" aria-hidden="true"><span>4</span><small>GHI</small></span>
-                <span class="phone-key" aria-hidden="true"><span>5</span><small>JKL</small></span>
-                <span class="phone-key" aria-hidden="true"><span>6</span><small>MNO</small></span>
-                <span class="phone-key" aria-hidden="true"><span>7</span><small>PQRS</small></span>
-                <span class="phone-key" aria-hidden="true"><span>8</span><small>TUV</small></span>
-                <span class="phone-key" aria-hidden="true"><span>9</span><small>WXYZ</small></span>
-                <button class="phone-key symbol-key" data-action="back" aria-label="Star, back"><span>*</span><small></small></button>
-                <span class="phone-key" aria-hidden="true"><span>0</span><small>+</small></span>
-                <button class="phone-key symbol-key" data-action="new" aria-label="Hash, notifications"><span>#</span><small></small></button>
-              </div>
-              <div class="phone-bottom-keys">
-                <span class="phone-softkey" aria-hidden="true">BACK</span>
-                <span class="phone-dpad" aria-hidden="true">✧</span>
-                <span class="phone-softkey" aria-hidden="true">ALERTS</span>
               </div>
             </div>
+            <span class="sparkle sparkle-one">✦</span><span class="sparkle sparkle-two">✧</span>
           </div>
-          <span class="sparkle sparkle-one">✦</span><span class="sparkle sparkle-two">✧</span>
-        </div>
+          <div class="hero-copy">
+            <p class="eyebrow">a little corner of the internet</p>
+            <h1>the blog<span>☆</span></h1>
+            <p class="intro">a little space for my<br class="desktop-break"> thoughts, favorites &amp; daily life <span>♡</span></p>
+            <button class="bubble-button" type="button" data-go="blog">read the blog <span>→</span></button>
+            <span class="pixel-heart" aria-hidden="true">♡</span>
+          </div>
+        </section>
+      </section>
 
-        <div class="hero-copy">
-          <p class="eyebrow">a little corner of the internet</p>
-          <h1>the blog<span>☆</span></h1>
-          <p class="intro">a little space for my<br class="desktop-break"> thoughts, favorites &amp; daily life <span>♡</span></p>
-          <a class="bubble-button" href="#posts">read the blog <span>→</span></a>
-          <span class="pixel-heart" aria-hidden="true">♡</span>
+      <section class="page-view inner-page" data-view="blog" id="blog" hidden>
+        <div class="page-heading"><p class="eyebrow">the latest stories</p><h1>The Blog <span>☆</span></h1><p>Little updates, current favorites and things worth sharing.</p></div>
+        <div class="editorial-grid">
+          <article class="editorial-card"><div class="editorial-image image-one">♡</div><p class="post-category">01 / little favorites</p><h2>Currently loving</h2><p>A running list of the little things making life sweeter.</p><a href="#blog" class="read-link">read story ↗</a></article>
+          <article class="editorial-card"><div class="editorial-image image-two">✦</div><p class="post-category">02 / daily life</p><h2>Notes from lately</h2><p>Small moments, pretty places and recent highlights.</p><a href="#blog" class="read-link">read story ↗</a></article>
+          <article class="editorial-card"><div class="editorial-image image-three">☆</div><p class="post-category">03 / on my mind</p><h2>A little life lately</h2><p>Thoughts, plans and everything in between.</p><a href="#blog" class="read-link">read story ↗</a></article>
         </div>
       </section>
 
-      <section class="content-grid" id="posts">
-        <div class="window-panel posts-panel">
-          <div class="panel-bar"><span>★ latest posts</span><div class="mini-controls">−　□　×</div></div>
-          <div class="post-list">
-            <article class="post-card" id="lifestyle">
-              <div class="post-image drink-image" aria-hidden="true"><span>♡</span></div>
-              <div class="post-text"><p class="post-category">little favorites</p><h2>my current favorites ♡</h2><p>books, beauty, fashion &amp; all the little things...</p><a href="#contact" aria-label="Read my current favorites">→</a></div>
-            </article>
-            <article class="post-card">
-              <div class="post-image sky-image" aria-hidden="true"><span>☁</span></div>
-              <div class="post-text"><p class="post-category">daily life</p><h2>a cozy weekend ♡</h2><p>little moments, slow mornings &amp; weekend highlights.</p><a href="#contact" aria-label="Read about a cozy weekend">→</a></div>
-            </article>
-          </div>
-        </div>
-
-        <aside class="window-panel about-panel" id="about">
-          <div class="panel-bar"><span>about me ♡</span><div class="mini-controls">−　□　×</div></div>
-          <div class="about-content">
-            <div class="about-sticker" aria-hidden="true">♡</div>
-            <div><h2>hi! ♡</h2><p>I’m [your name]</p><p>I write about my daily life, favorites, and things that inspire me.</p><a class="text-link" href="#contact">get in touch →</a></div>
-          </div>
-        </aside>
+      <section class="page-view inner-page" data-view="lifestyle" id="lifestyle" hidden>
+        <div class="page-heading"><p class="eyebrow">the pretty things</p><h1>Lifestyle <span>♡</span></h1><p>Beauty, style, playlists and everyday inspiration.</p></div>
+        <div class="feature-panel"><div class="feature-stamp">THE<br>GOOD<br>LIFE</div><div><p class="post-category">THE LIFESTYLE EDIT</p><h2>Making ordinary days feel a little more special.</h2><p>Find little favorites, moodboards, wishlists and inspiration for your everyday.</p></div></div>
       </section>
 
-      <section class="note-section" id="contact">
-        <p class="eyebrow">stay a little longer</p>
-        <h2>thanks for stopping by ♡</h2>
-        <p>Have a lovely day, and come back soon!</p>
-        <a class="bubble-button small-button" href="mailto:hello@example.com">say hello ✉</a>
+      <section class="page-view inner-page" data-view="about" id="about" hidden>
+        <div class="page-heading"><p class="eyebrow">behind the blog</p><h1>About Me <span>♡</span></h1><p>A little introduction to the girl behind the screen.</p></div>
+        <div class="about-page-card"><div class="about-monogram">TB<span>♡</span></div><div><p class="post-category">A LITTLE INTRODUCTION</p><h2>Hi, lovely. I'm [your name].</h2><p>This is my little corner of the internet — a place for the things I love, the things I discover and the moments I want to remember.</p></div></div>
+      </section>
+
+      <section class="page-view inner-page" data-view="contact" id="contact" hidden>
+        <div class="page-heading"><p class="eyebrow">letters are always welcome</p><h1>Get in Touch <span>✉</span></h1><p>Have a question, an idea or a little tip? Send a note.</p></div>
+        <div class="contact-card"><div class="contact-script">Let's talk.</div><p>I'd love to hear from you.</p><a class="read-link" href="mailto:hello@example.com">hello@example.com ↗</a></div>
       </section>
     </main>
-    <footer>made with love &amp; a little sparkle <span>♡</span></footer>
+    <footer>the blog <span>♡</span> xoxo</footer>
   </div>
   <script src="script.js"></script>
 </body>

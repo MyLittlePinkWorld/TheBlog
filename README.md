@@ -32,3 +32,6 @@ Navigation has been moved into the flip phone's mini website. The mini-site tabs
 
 
 Design correction: the flip phone is decorative only for this stage. Its screen shows a minimal Y2K wallpaper, not a miniature copy of the full website. The real website navigation is restored in the main header and links to the page sections. Phone-key actions and new-post notifications are intentionally left for a later stage.
+
+
+Homepage is now a clean hero-only page. The top navigation switches between separate Home, The Blog, Lifestyle, About and Contact page views. The previous post/about/contact blocks are no longer stacked underneath the homepage.
