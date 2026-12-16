@@ -179,3 +179,58 @@ if (contactForm) {
     }
   });
 }
+
+async function updateAccountArea() {
+  const accountArea = document.getElementById("account-area");
+
+  if (!accountArea || !window.blogSupabase) return;
+
+  const { data } = await window.blogSupabase.auth.getSession();
+  const session = data.session;
+
+  accountArea.replaceChildren();
+
+  if (!session) {
+    const login = document.createElement("a");
+    login.href = "login.html";
+    login.className = "account-link";
+    login.textContent = "Log in ♡";
+    accountArea.appendChild(login);
+    return;
+  }
+
+  const { data: profile } = await window.blogSupabase
+    .from("profiles")
+    .select("username")
+    .eq("id", session.user.id)
+    .maybeSingle();
+
+  const welcome = document.createElement("span");
+  welcome.className = "account-welcome";
+  welcome.textContent = "♡ Welcome, " +
+    (profile?.username || "member");
+
+  const logout = document.createElement("button");
+  logout.className = "account-link";
+  logout.textContent = "Log out";
+
+  logout.addEventListener("click", async () => {
+    const { error } = await window.blogSupabase.auth.signOut();
+
+    if (error) {
+      alert("Could not log out. Please try again.");
+      return;
+    }
+
+    updateAccountArea();
+  });
+
+  accountArea.append(welcome, logout);
+}
+
+updateAccountArea();
+
+window.blogSupabase.auth.onAuthStateChange(() => {
+  updateAccountArea();
+});
+
