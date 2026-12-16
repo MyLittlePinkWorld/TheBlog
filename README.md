@@ -35,3 +35,9 @@ Design correction: the flip phone is decorative only for this stage. Its screen 
 
 
 Homepage is now a clean hero-only page. The top navigation switches between separate Home, The Blog, Lifestyle, About and Contact page views. The previous post/about/contact blocks are no longer stacked underneath the homepage.
+
+
+Navigation labels updated: The Blog is now Juicy Stories, and Lifestyle is now Lifestyle Tips. Their page routes and navigation behavior remain unchanged; Contact stays Contact.
+
+
+Navigation labels/pages are now Home, Gossip, Lifestyle Advice and Contact. The former About page has been removed from the navigation and page views.

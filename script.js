@@ -27,4 +27,4 @@ document.querySelectorAll('[data-go]').forEach(button => {
 });
 
 const initialPage = location.hash.replace('#', '');
-showPage(['home','blog','lifestyle','about','contact'].includes(initialPage) ? initialPage : 'home');
+showPage(['home','gossip','lifestyle-advice','contact'].includes(initialPage) ? initialPage : 'home');
