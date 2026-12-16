@@ -845,3 +845,32 @@ footer { padding:18px;text-align:center;background:#f8e1ed;color:#9c5278;font:11
   }
 }
 
+/* RESTORE ORIGINAL TEXT NAVIGATION */
+
+.window-top .top-navigation .nav-link {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 10px 0 !important;
+  color: #70445b !important;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.window-top .top-navigation .nav-link:hover {
+  background: transparent !important;
+  color: #c65b91 !important;
+  transform: none !important;
+}
+
+.window-top .top-navigation .nav-link.active {
+  color: #c65b91 !important;
+  border-bottom: 2px solid #c65b91 !important;
+}
+
+
