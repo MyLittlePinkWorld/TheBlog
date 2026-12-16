@@ -268,12 +268,36 @@
 
         card.append(title, meta, status, body);
 
-        if (message.status === "pending") {
-          const approveButton = document.createElement("button");
-          approveButton.textContent = "Approve ♡";
-          approveButton.addEventListener("click", () => {
-            updateMessage(message.id, "approved");
-          });
+        
+if (message.status === "pending") {
+  const approveButton = document.createElement("button");
+  approveButton.textContent = "Approve ♡";
+  approveButton.addEventListener("click", () => {
+    updateMessage(message.id, "approved");
+  });
+
+  const rejectButton = document.createElement("button");
+  rejectButton.textContent = "Reject";
+  rejectButton.className = "secondary";
+  rejectButton.addEventListener("click", () => {
+    updateMessage(message.id, "rejected");
+  });
+
+  card.append(approveButton, rejectButton);
+}
+
+if (message.status === "approved") {
+  const deleteButton = document.createElement("button");
+  deleteButton.textContent = "Delete post";
+  deleteButton.className = "secondary";
+
+  deleteButton.addEventListener("click", () => {
+    deleteMessage(message.id);
+  });
+
+  card.append(deleteButton);
+}
+
 
           const rejectButton = document.createElement("button");
           rejectButton.textContent = "Reject";
