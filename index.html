@@ -88,35 +88,45 @@
         <div class="feature-panel"><div class="feature-stamp">THE<br>GOOD<br>LIFE</div><div><p class="post-category">THE LIFESTYLE EDIT</p><h2>Making ordinary days feel a little more special.</h2><p>Find little favorites, moodboards, wishlists and inspiration for your everyday.</p></div></div>
       </section>
 
-    <section class="page-view inner-page" data-view="contact" id="contact" hidden>
-  <div class="page-heading">
-    <p class="eyebrow">letters are always welcome</p>
+   <section class="page-view inner-page" data-view="contact" id="contact" hidden>
+  <div class="page-heading contact-heading">
     <h1>Get in Touch <span>♡</span></h1>
-    <p>Have a question, an idea or a little tip? Send a note.</p>
-    <p>All messages are reviewed before they are published.</p>
+    <p>Got some tea to spill or some advice to share? Share it!</p>
   </div>
 
   <div class="contact-card">
     <div class="contact-script">Let's talk.</div>
-    <form id="contact-form">
-      <label for="initials">Your initials *</label>
-      <input id="initials" name="initials" type="text" maxlength="10" required>
 
-      <label for="country">Country (optional)</label>
-      <input id="country" name="country" type="text" maxlength="60">
+    <form id="contact-form" class="contact-form">
+      <div class="form-field">
+        <label for="initials">Your initials *</label>
+        <input id="initials" name="initials" type="text" maxlength="10" required>
+      </div>
 
-      <label for="subject">Subject *</label>
-      <input id="subject" name="subject" type="text" maxlength="150" required>
+      <div class="form-field">
+        <label for="country">Country <span>(optional)</span></label>
+        <input id="country" name="country" type="text" maxlength="60">
+      </div>
 
-      <label for="category">Category *</label>
-      <select id="category" name="category" required>
-        <option value="">Choose a category</option>
-        <option value="gossip">Gossip</option>
-        <option value="lifestyle_advice">Lifestyle Advice</option>
-      </select>
+      <div class="form-field">
+        <label for="subject">Subject *</label>
+        <input id="subject" name="subject" type="text" maxlength="150" required>
+      </div>
 
-      <label for="message">Your message *</label>
-      <textarea id="message" name="message" maxlength="3000" required></textarea>
+      <div class="form-field">
+        <label for="category">Category *</label>
+        <select id="category" name="category" required>
+          <option value="">Choose a category</option>
+          <option value="gossip">Gossip</option>
+          <option value="lifestyle_advice">Lifestyle Advice</option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label for="message">Spill the tea *</label>
+        <textarea id="message" name="message" maxlength="3000"
+          placeholder="Write your message here..." required></textarea>
+      </div>
 
       <button type="submit">Send message ♡</button>
       <p id="form-status" role="status"></p>
