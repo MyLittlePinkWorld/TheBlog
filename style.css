@@ -671,3 +671,42 @@ footer { padding:18px;text-align:center;background:#f8e1ed;color:#9c5278;font:11
     font-size: 25px;
   }
 }
+
+/* ACCOUNT AREA */
+
+.account-area {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 13px;
+}
+
+.account-link {
+  color: #c65b91;
+  text-decoration: none;
+  border: 1px solid #e8bbd0;
+  padding: 9px 16px;
+  transition: all 0.2s ease;
+}
+
+.account-link:hover {
+  background: #c65b91;
+  color: white;
+}
+
+.account-welcome {
+  color: #87566f;
+}
+
+@media (max-width: 700px) {
+  .account-area {
+    font-size: 11px;
+  }
+
+  .account-link {
+    padding: 7px 10px;
+  }
+}
+
