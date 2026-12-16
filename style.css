@@ -208,3 +208,89 @@ footer { padding:18px;text-align:center;background:#f8e1ed;color:#9c5278;font:11
   .flip-phone { transform:scale(.78) rotate(-4deg);margin:-45px 0; }
   .flip-phone:hover { transform:scale(.8) rotate(-1deg); }
 }
+
+
+/* Cleaner Gossip Girl-inspired mini website: all site navigation lives inside the phone */
+.site-header { justify-content: space-between; }
+.site-header .navigation, .site-header .menu-toggle { display: none !important; }
+.site-header .header-hearts { margin-left: auto; }
+.mini-site {
+  height: 236px;
+  padding: 10px 9px;
+  border: 1px solid #d77aa7;
+  background: #fffafd;
+  color: #743653;
+  overflow: hidden;
+}
+.mini-site-brand {
+  padding: 3px 2px 2px;
+  border: 0;
+  color: #bd4d83;
+  font: italic 700 25px 'Playfair Display',serif;
+}
+.mini-site-brand span { font: 16px 'Quicksand',sans-serif; }
+.mini-tagline {
+  margin: 0 2px 9px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid #e8b3cb;
+  color: #a45b7e;
+  font: italic 9px 'Playfair Display',serif;
+  letter-spacing: .3px;
+}
+.mini-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 9px;
+  padding: 3px 1px 9px;
+  border-bottom: 1px solid #efccdc;
+}
+.mini-tab {
+  flex: 0 0 auto;
+  min-width: 0;
+  padding: 2px 0;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: #85415f;
+  font: 700 7px 'DM Mono',monospace;
+  letter-spacing: .4px;
+  cursor: pointer;
+}
+.mini-tab.active, .mini-tab:hover {
+  border-bottom-color: #bd4d83;
+  background: transparent;
+  color: #bd4d83;
+}
+.mini-page { padding: 17px 3px 4px; min-height: 100px; }
+.mini-kicker {
+  margin: 0 0 8px;
+  color: #b46a8d;
+  font: 7px 'DM Mono',monospace;
+  letter-spacing: 1px;
+}
+.mini-page h3 {
+  margin: 0 0 8px;
+  color: #ad4779;
+  font: italic 700 19px 'Playfair Display',serif;
+}
+.mini-page p:not(.mini-kicker) {
+  max-width: 170px;
+  margin: 0;
+  color: #81516a;
+  font: 9px/1.5 'Quicksand',sans-serif;
+}
+.mini-notice {
+  margin-top: 7px;
+  padding: 5px 3px;
+  border-top: 1px solid #edc3d7;
+  background: transparent;
+  color: #b4437c;
+  font: 7px 'DM Mono',monospace;
+  text-align: left;
+}
+.mini-notice[hidden] { display: none; }
+.mini-notice.has-new { background: #fae5ef; animation: noticePulse 1s ease-in-out infinite alternate; }
+@media (min-width: 901px) {
+  .site-header { min-height: 94px; }
+}

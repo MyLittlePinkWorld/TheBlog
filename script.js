@@ -1,31 +1,16 @@
-const menuButton = document.querySelector('.menu-toggle');
-const navigation = document.querySelector('.navigation');
-
-menuButton.addEventListener('click', () => {
-  const isOpen = navigation.classList.toggle('open');
-  menuButton.setAttribute('aria-expanded', String(isOpen));
-  menuButton.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
-});
-
-document.querySelectorAll('.nav-link').forEach((link) => {
-  link.addEventListener('click', () => {
-    document.querySelectorAll('.nav-link').forEach((item) => item.classList.remove('active'));
-    link.classList.add('active');
-    navigation.classList.remove('open');
-    menuButton.setAttribute('aria-expanded', 'false');
-  });
-});
+// The primary navigation lives inside the flip-phone's mini website.
 
 
 
 
-// Flip-phone mini website interactions
+
+// Flip-phone mini website navigation
 const miniContent = {
-  home: ["Welcome, darling ♡", "Your little corner for pretty things, daily life and the latest posts."],
-  blog: ["The latest ✦", "New stories, current favorites and things worth talking about."],
-  life: ["The good life ♡", "Beauty, outfits, playlists and everyday main-character moments."],
-  about: ["A little about me", "The girl behind the blog. Stay curious, darling."],
-  contact: ["Send a little note", "Questions, ideas or gossip? Leave a little message."]
+  home: ["Welcome, darling.", "A little corner of the internet."],
+  blog: ["The latest stories", "Fresh posts, favorites and little things worth sharing."],
+  life: ["The good life", "Beauty, style and everyday inspiration."],
+  about: ["About the girl", "A little introduction. More soon, xoxo."],
+  contact: ["Get in touch", "Send a note, a question or a little tip."]
 };
 const miniTitle = document.querySelector('#miniTitle');
 const miniCopy = document.querySelector('#miniCopy');
@@ -37,20 +22,23 @@ function showPhonePage(page) {
   miniTitle.textContent = content[0];
   miniCopy.textContent = content[1];
   miniTabs.forEach(tab => tab.classList.toggle('active', tab.dataset.page === page));
+  miniNotice.hidden = true;
   miniNotice.classList.remove('has-new');
-  miniNotice.textContent = '♡ all caught up';
 }
 
-miniTabs.forEach(tab => tab.addEventListener('click', () => showPhonePage(tab.dataset.page)));
+miniTabs.forEach(tab => {
+  tab.addEventListener('click', () => showPhonePage(tab.dataset.page));
+});
 
 document.querySelectorAll('.phone-key, .phone-softkey').forEach(key => {
   key.addEventListener('click', () => {
     const action = key.dataset.action;
     if (action === 'new') {
-      miniNotice.textContent = '✦ NEW POST! Tap BLOG for the latest.';
+      miniNotice.hidden = false;
+      miniNotice.textContent = 'NEW POST • XOXO';
       miniNotice.classList.add('has-new');
-      miniTitle.textContent = 'You have news! ♡';
-      miniCopy.textContent = 'A fresh post just landed. Go to BLOG to read it.';
+      miniTitle.textContent = 'You have news.';
+      miniCopy.textContent = 'There is a new post waiting for you.';
       return;
     }
     if (action === 'back') {

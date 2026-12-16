@@ -26,3 +26,6 @@ real notifications for posts published through Supabase can be connected later.
 
 
 The flip phone now has a taller body, a cleaner mini-site screen, and a complete 12-key keypad (1–9, *, 0, #). All keys are clickable demo controls.
+
+
+Navigation has been moved into the flip phone's mini website. The mini-site tabs are editorial text links rather than rounded buttons; the phone screen is intentionally more minimal.
