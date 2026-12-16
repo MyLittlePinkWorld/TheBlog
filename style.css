@@ -544,16 +544,16 @@ footer { padding:18px;text-align:center;background:#f8e1ed;color:#9c5278;font:11
 }
 
 /* ==================================
-   THE BLOG — DARK PINK EDITORIAL
-   GOSSIP + LIFESTYLE ADVICE
-================================== */
+  
+/* THE BLOG — SOFT PINK EDITORIAL */
 
 #gossip,
 #lifestyle-advice {
-  background: #54283f;
-  color: #f9e8f0;
+  background: #fff0f6;
+  color: #70445b;
   min-height: 680px;
   padding: 65px 35px 75px;
+  font-family: 'Quicksand', sans-serif;
 }
 
 #gossip .page-heading,
@@ -563,17 +563,19 @@ footer { padding:18px;text-align:center;background:#f8e1ed;color:#9c5278;font:11
 
 #gossip .page-heading h1,
 #lifestyle-advice .page-heading h1 {
-  color: #f9dce8;
+  font-family: 'Playfair Display', serif;
+  color: #c65b91;
 }
 
 #gossip .page-heading p,
 #lifestyle-advice .page-heading p {
-  color: #f0c6d9;
+  font-family: 'DM Mono', monospace;
+  color: #87566f;
 }
 
 #gossip .page-heading .eyebrow,
 #lifestyle-advice .page-heading .eyebrow {
-  color: #e58ab2;
+  color: #b66b8e;
 }
 
 #gossip .editorial-grid,
@@ -587,23 +589,25 @@ footer { padding:18px;text-align:center;background:#f8e1ed;color:#9c5278;font:11
 
 #gossip .editorial-card,
 #lifestyle-advice .editorial-card {
-  background: rgba(255, 232, 240, 0.035);
+  background: #fffafd;
   border: 1px solid #e8bbd0;
   padding: 32px;
-  color: #f9e8f0;
-  box-shadow: 0 12px 35px rgba(30, 8, 20, 0.15);
+  color: #70445b;
+  box-shadow: 0 12px 30px rgba(170, 85, 125, 0.08);
+  font-family: 'Quicksand', sans-serif;
   transition: background 0.3s ease, transform 0.3s ease;
 }
 
 #gossip .editorial-card:hover,
 #lifestyle-advice .editorial-card:hover {
-  background: rgba(255, 232, 240, 0.09);
+  background: #fff7fb;
   transform: translateY(-4px);
 }
 
 #gossip .editorial-card h2,
 #lifestyle-advice .editorial-card h2 {
-  color: #f9dce8;
+  font-family: 'Playfair Display', serif;
+  color: #c65b91;
   font-size: 30px;
   font-style: italic;
   line-height: 1.2;
@@ -612,14 +616,16 @@ footer { padding:18px;text-align:center;background:#f8e1ed;color:#9c5278;font:11
 
 #gossip .editorial-card > p:not(.post-category),
 #lifestyle-advice .editorial-card > p:not(.post-category) {
-  color: #f5dce7;
+  font-family: 'Quicksand', sans-serif;
+  color: #70445b;
   line-height: 1.8;
   font-size: 16px;
 }
 
 #gossip .post-category,
 #lifestyle-advice .post-category {
-  color: #e58ab2;
+  font-family: 'DM Mono', monospace;
+  color: #b66b8e;
   letter-spacing: 2px;
   font-size: 11px;
   text-transform: uppercase;
@@ -632,47 +638,14 @@ footer { padding:18px;text-align:center;background:#f8e1ed;color:#9c5278;font:11
   align-items: center;
   flex-wrap: wrap;
   gap: 10px;
-  border-top: 1px solid rgba(232, 187, 208, 0.55);
+  border-top: 1px solid #e8bbd0;
   padding-top: 18px;
   margin-top: 22px;
-  color: #f0c6d9;
+  color: #a76d88;
   font-family: 'DM Mono', monospace;
   font-size: 11px;
   letter-spacing: 1.2px;
   text-transform: uppercase;
-}
-
-#gossip .post-meta span,
-#lifestyle-advice .post-meta span {
-  display: inline-block;
-}
-
-/* Match the header and footer while these pages are active */
-body:has(#gossip.active) .site-header,
-body:has(#lifestyle-advice.active) .site-header,
-body:has(#gossip.active) footer,
-body:has(#lifestyle-advice.active) footer {
-  background: #54283f;
-  color: #f9dce8;
-  border-color: rgba(232, 187, 208, 0.5);
-}
-
-body:has(#gossip.active) .site-header a,
-body:has(#lifestyle-advice.active) .site-header a,
-body:has(#gossip.active) .site-header .header-hearts,
-body:has(#lifestyle-advice.active) .site-header .header-hearts {
-  color: #f9dce8;
-}
-
-body:has(#gossip.active) .nav-link,
-body:has(#lifestyle-advice.active) .nav-link {
-  color: #f9dce8;
-}
-
-body:has(#gossip.active) .nav-link.active,
-body:has(#lifestyle-advice.active) .nav-link.active {
-  color: #f08bb8;
-  border-color: #f08bb8;
 }
 
 @media (max-width: 700px) {
@@ -698,4 +671,3 @@ body:has(#lifestyle-advice.active) .nav-link.active {
     font-size: 25px;
   }
 }
-
