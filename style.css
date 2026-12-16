@@ -828,3 +828,36 @@ footer { padding:18px;text-align:center;background:#f8e1ed;color:#9c5278;font:11
     padding: 7px 10px;
   }
 }
+/* FIX WEBSITE WIDTH */
+
+html {
+  width: 100%;
+  min-width: 0;
+}
+
+body {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 28px 16px;
+}
+
+.site-shell {
+  width: 100%;
+  max-width: 1440px;
+  min-width: 0;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#pageContainer,
+.page-view {
+  width: 100%;
+  min-width: 0;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 10px 7px;
+  }
+}
