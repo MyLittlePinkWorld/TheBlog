@@ -251,8 +251,9 @@
             email,
             password,
             options: {
-              data: { username }
-            }
+  data: { username },
+  emailRedirectTo: "https://mylittlepinkworld.github.io/TheBlog/"
+}
           });
 
           if (error) throw error;
