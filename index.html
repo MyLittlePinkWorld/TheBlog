@@ -33,22 +33,48 @@
     <main>
       <section class="hero" id="home">
         <div class="hero-glow" aria-hidden="true"></div>
-        <div class="phone-wrap" aria-label="Decorative pink retro flip phone">
-          <div class="flip-phone">
+        <div class="phone-wrap" aria-label="Interactive pink flip phone">
+          <div class="flip-phone" id="flipPhone">
             <div class="phone-top">
               <div class="speaker"></div>
               <div class="screen">
-                <div class="screen-status"><span>•••</span><span>▰</span></div>
-                <div class="screen-heart">♡</div>
-                <p>welcome ♡</p>
+                <div class="screen-status">
+                  <span>the blog mobile</span>
+                  <span class="signal">▮▮▮  ▰</span>
+                </div>
+                <div class="mini-site">
+                  <div class="mini-site-brand">the blog <span>☆</span></div>
+                  <nav class="mini-nav" aria-label="Phone website navigation">
+                    <button class="mini-tab active" data-page="home">home</button>
+                    <button class="mini-tab" data-page="blog">blog</button>
+                    <button class="mini-tab" data-page="lifestyle">life</button>
+                    <button class="mini-tab" data-page="about">about</button>
+                  </nav>
+                  <div class="mini-page" aria-live="polite">
+                    <p class="mini-kicker">XOXO • YOUR DAILY DOSE</p>
+                    <h3 id="miniTitle">Welcome, darling ♡</h3>
+                    <p id="miniCopy">A little space for the latest favorites, thoughts &amp; pretty things.</p>
+                    <button class="mini-read" id="miniRead">read more ↗</button>
+                  </div>
+                  <div class="mini-notice" id="miniNotice" role="status">♡ You're all caught up!</div>
+                </div>
               </div>
               <div class="hinge"></div>
             </div>
             <div class="phone-base">
+              <div class="phone-brand">THE BLOG • 2006</div>
               <div class="keypad">
-                <span>✦</span><span>1</span><span>✧</span>
-                <span>2</span><span class="round-key">♡</span><span>3</span>
-                <span>4</span><span>5</span><span>6</span>
+                <button class="phone-key" data-action="home" aria-label="Home">1<br><small>HOME</small></button>
+                <button class="phone-key" data-action="blog" aria-label="Blog">2<br><small>BLOG</small></button>
+                <button class="phone-key" data-action="lifestyle" aria-label="Lifestyle">3<br><small>LIFE</small></button>
+                <button class="phone-key" data-action="about" aria-label="About">4<br><small>ABOUT</small></button>
+                <button class="phone-key key-center" data-action="new" aria-label="Check new post">♡<br><small>NEW</small></button>
+                <button class="phone-key" data-action="contact" aria-label="Contact">6<br><small>MAIL</small></button>
+              </div>
+              <div class="phone-bottom-keys">
+                <button class="phone-softkey" data-action="back">‹ BACK</button>
+                <span class="phone-dpad" aria-hidden="true">✧</span>
+                <button class="phone-softkey" data-action="new">NEW ♥</button>
               </div>
             </div>
           </div>

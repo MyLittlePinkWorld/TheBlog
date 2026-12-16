@@ -17,3 +17,9 @@ Open `index.html` in a browser.
 - Replace `[your name]` in `index.html`.
 - Change the sample post titles and descriptions.
 - Replace `hello@example.com` with an email address you want visitors to use.
+
+
+## Interactive flip phone
+The mini navigation on the phone screen and the physical keypad are clickable.
+The heart/NEW key demonstrates a new-post alert. This is currently a front-end demo;
+real notifications for posts published through Supabase can be connected later.
