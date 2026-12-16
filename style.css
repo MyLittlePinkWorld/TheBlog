@@ -780,3 +780,68 @@ footer { padding:18px;text-align:center;background:#f8e1ed;color:#9c5278;font:11
 }
 
 
+/* NAVIGATION IN THE TOP PINK WINDOW BAR */
+
+.window-top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.window-top .top-navigation {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  white-space: nowrap;
+}
+
+.window-top .top-navigation .nav-link {
+  color: #70445b;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.window-top .top-navigation .nav-link.active {
+  color: #c65b91;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.site-header .header-right {
+  margin-left: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.site-header .header-hearts {
+  color: #c65b91;
+  letter-spacing: 7px;
+}
+
+@media (max-width: 700px) {
+  .window-top .top-navigation {
+    gap: 9px;
+  }
+
+  .window-top .top-navigation .nav-link {
+    font-size: 9px;
+    letter-spacing: 0;
+  }
+}
+
