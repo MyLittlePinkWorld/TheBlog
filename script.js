@@ -17,13 +17,15 @@ document.querySelectorAll('.nav-link').forEach((link) => {
 });
 
 
+
+
 // Flip-phone mini website interactions
 const miniContent = {
-  home: ["Welcome, darling ♡", "A little space for the latest favorites, thoughts & pretty things."],
-  blog: ["Latest gossip ✦", "Read the newest stories, little obsessions and things worth sharing."],
-  lifestyle: ["The good life ♡", "Beauty finds, outfits, playlists and everyday main-character moments."],
-  about: ["Who is she? ☆", "A little about the girl behind the blog. More soon, xoxo."],
-  contact: ["Send a little note 💌", "Got a question or a tip? The inbox is always open."]
+  home: ["Welcome, darling ♡", "Your little corner for pretty things, daily life and the latest posts."],
+  blog: ["The latest ✦", "New stories, current favorites and things worth talking about."],
+  life: ["The good life ♡", "Beauty, outfits, playlists and everyday main-character moments."],
+  about: ["A little about me", "The girl behind the blog. Stay curious, darling."],
+  contact: ["Send a little note", "Questions, ideas or gossip? Leave a little message."]
 };
 const miniTitle = document.querySelector('#miniTitle');
 const miniCopy = document.querySelector('#miniCopy');
@@ -36,7 +38,7 @@ function showPhonePage(page) {
   miniCopy.textContent = content[1];
   miniTabs.forEach(tab => tab.classList.toggle('active', tab.dataset.page === page));
   miniNotice.classList.remove('has-new');
-  miniNotice.textContent = page === 'blog' ? '♡ You are reading the blog' : '♡ You are all caught up!';
+  miniNotice.textContent = '♡ all caught up';
 }
 
 miniTabs.forEach(tab => tab.addEventListener('click', () => showPhonePage(tab.dataset.page)));
@@ -45,10 +47,10 @@ document.querySelectorAll('.phone-key, .phone-softkey').forEach(key => {
   key.addEventListener('click', () => {
     const action = key.dataset.action;
     if (action === 'new') {
-      miniNotice.textContent = '✦ NEW POST! A fresh story just dropped. XOXO';
+      miniNotice.textContent = '✦ NEW POST! Tap BLOG for the latest.';
       miniNotice.classList.add('has-new');
-      miniTitle.textContent = 'You have mail! ♡';
-      miniCopy.textContent = 'There is something new on the blog. Tap BLOG to read it.';
+      miniTitle.textContent = 'You have news! ♡';
+      miniCopy.textContent = 'A fresh post just landed. Go to BLOG to read it.';
       return;
     }
     if (action === 'back') {
@@ -57,9 +59,4 @@ document.querySelectorAll('.phone-key, .phone-softkey').forEach(key => {
     }
     showPhonePage(action);
   });
-});
-
-document.querySelector('#miniRead').addEventListener('click', () => {
-  showPhonePage('blog');
-  miniNotice.textContent = '✦ Opening the latest story...';
 });

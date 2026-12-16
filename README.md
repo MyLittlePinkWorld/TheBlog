@@ -23,3 +23,6 @@ Open `index.html` in a browser.
 The mini navigation on the phone screen and the physical keypad are clickable.
 The heart/NEW key demonstrates a new-post alert. This is currently a front-end demo;
 real notifications for posts published through Supabase can be connected later.
+
+
+The flip phone now has a taller body, a cleaner mini-site screen, and a complete 12-key keypad (1–9, *, 0, #). All keys are clickable demo controls.
