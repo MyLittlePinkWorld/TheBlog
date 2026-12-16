@@ -13,7 +13,7 @@ async function loadPublishedPosts() {
 
   const { data, error } = await window.blogSupabase
     .from("visitor_messages")
-    .select("id, subject, category, message, initials, created_at")
+    .select("id, subject, category, message, initials, country, created_at")
     .eq("status", "approved")
     .order("created_at", { ascending: false });
 
