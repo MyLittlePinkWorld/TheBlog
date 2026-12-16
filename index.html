@@ -20,6 +20,14 @@
     <header class="site-header">
       <a class="wordmark" href="#home" aria-label="the blog home">the blog<span>☆</span></a>
       <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <nav class="navigation" aria-label="Main navigation">
+        <a class="nav-link active" href="#home">home</a>
+        <a class="nav-link" href="#posts">the blog</a>
+        <a class="nav-link" href="#lifestyle">lifestyle</a>
+        <a class="nav-link" href="#about">about</a>
+        <a class="nav-link" href="#contact">contact</a>
+      </nav>
+      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
 
       <div class="header-hearts" aria-hidden="true">♥ ♥ ♥</div>
     </header>
@@ -36,22 +44,12 @@
                   <span>the blog</span>
                   <span class="signal">▮▮▮　▰</span>
                 </div>
-                <div class="mini-site">
-                  <div class="mini-site-brand">the blog <span>☆</span></div>
-                  <p class="mini-tagline">you know you love it. xoxo</p>
-                  <nav class="mini-nav" aria-label="The blog navigation">
-                    <button class="mini-tab active" data-page="home">HOME</button>
-                    <button class="mini-tab" data-page="blog">THE BLOG</button>
-                    <button class="mini-tab" data-page="life">LIFESTYLE</button>
-                    <button class="mini-tab" data-page="about">ABOUT</button>
-                    <button class="mini-tab" data-page="contact">CONTACT</button>
-                  </nav>
-                  <div class="mini-page" aria-live="polite">
-                    <p class="mini-kicker">THE LATEST</p>
-                    <h3 id="miniTitle">Welcome, darling.</h3>
-                    <p id="miniCopy">A little corner of the internet.</p>
-                  </div>
-                  <div class="mini-notice" id="miniNotice" role="status" hidden></div>
+                <div class="mini-site phone-wallpaper" aria-label="Decorative phone wallpaper">
+                  <div class="wallpaper-date">MONDAY · 09:41</div>
+                  <div class="wallpaper-logo">the blog<span>☆</span></div>
+                  <div class="wallpaper-message">you know you love it.</div>
+                  <div class="wallpaper-xoxo">xoxo</div>
+                  <div class="wallpaper-heart">♡</div>
                 </div>
               </div>
               <div class="hinge"></div>
@@ -59,23 +57,23 @@
             <div class="phone-base">
               <div class="phone-brand">THE BLOG</div>
               <div class="keypad" aria-label="Phone keypad">
-                <button class="phone-key" data-action="home" aria-label="1, home"><span>1</span><small></small></button>
-                <button class="phone-key" data-action="blog" aria-label="2, blog"><span>2</span><small>ABC</small></button>
-                <button class="phone-key" data-action="life" aria-label="3, lifestyle"><span>3</span><small>DEF</small></button>
-                <button class="phone-key" data-action="about" aria-label="4, about"><span>4</span><small>GHI</small></button>
-                <button class="phone-key" data-action="new" aria-label="5, new post"><span>5</span><small>JKL</small></button>
-                <button class="phone-key" data-action="contact" aria-label="6, contact"><span>6</span><small>MNO</small></button>
-                <button class="phone-key" data-action="blog" aria-label="7"><span>7</span><small>PQRS</small></button>
-                <button class="phone-key" data-action="new" aria-label="8, notifications"><span>8</span><small>TUV</small></button>
-                <button class="phone-key" data-action="about" aria-label="9"><span>9</span><small>WXYZ</small></button>
+                <span class="phone-key" aria-hidden="true"><span>1</span><small></small></span>
+                <span class="phone-key" aria-hidden="true"><span>2</span><small>ABC</small></span>
+                <span class="phone-key" aria-hidden="true"><span>3</span><small>DEF</small></span>
+                <span class="phone-key" aria-hidden="true"><span>4</span><small>GHI</small></span>
+                <span class="phone-key" aria-hidden="true"><span>5</span><small>JKL</small></span>
+                <span class="phone-key" aria-hidden="true"><span>6</span><small>MNO</small></span>
+                <span class="phone-key" aria-hidden="true"><span>7</span><small>PQRS</small></span>
+                <span class="phone-key" aria-hidden="true"><span>8</span><small>TUV</small></span>
+                <span class="phone-key" aria-hidden="true"><span>9</span><small>WXYZ</small></span>
                 <button class="phone-key symbol-key" data-action="back" aria-label="Star, back"><span>*</span><small></small></button>
-                <button class="phone-key" data-action="home" aria-label="0, home"><span>0</span><small>+</small></button>
+                <span class="phone-key" aria-hidden="true"><span>0</span><small>+</small></span>
                 <button class="phone-key symbol-key" data-action="new" aria-label="Hash, notifications"><span>#</span><small></small></button>
               </div>
               <div class="phone-bottom-keys">
-                <button class="phone-softkey" data-action="back">BACK</button>
+                <span class="phone-softkey" aria-hidden="true">BACK</span>
                 <span class="phone-dpad" aria-hidden="true">✧</span>
-                <button class="phone-softkey" data-action="new">ALERTS</button>
+                <span class="phone-softkey" aria-hidden="true">ALERTS</span>
               </div>
             </div>
           </div>

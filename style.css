@@ -294,3 +294,99 @@ footer { padding:18px;text-align:center;background:#f8e1ed;color:#9c5278;font:11
 @media (min-width: 901px) {
   .site-header { min-height: 94px; }
 }
+
+
+/* Restore the real site navigation; the phone is only a decorative hero prop */
+.site-header { justify-content: space-between; }
+.site-header .navigation {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 27px;
+  order: initial;
+  width: auto;
+}
+.site-header .menu-toggle { display: none; }
+.site-header .nav-link {
+  min-width: 0;
+  padding: 9px 2px 7px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #84385f;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  font: 700 12px 'DM Mono',monospace;
+  transition: color .2s, border-color .2s;
+}
+.site-header .nav-link:hover,
+.site-header .nav-link.active {
+  transform: none;
+  border-bottom-color: #c94f8b;
+  background: transparent;
+  box-shadow: none;
+  color: #c94f8b;
+}
+.site-header .header-hearts { margin-left: 0; }
+
+/* Decorative phone display: just a calm Y2K wallpaper, not a second copy of the website */
+.phone-wallpaper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  height: 236px;
+  padding: 15px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 20% 20%, #fff 0 2px, transparent 3px),
+    radial-gradient(circle at 82% 72%, #fff8 0 2px, transparent 3px),
+    linear-gradient(145deg,#fff8fc,#f5c5dc);
+  border: 1px solid #d77aa7;
+}
+.wallpaper-date {
+  align-self: stretch;
+  color: #a75a80;
+  font: 7px 'DM Mono',monospace;
+  letter-spacing: 1.3px;
+}
+.wallpaper-logo {
+  color: #c44883;
+  font: italic 700 29px 'Playfair Display',serif;
+}
+.wallpaper-logo span { font: 17px 'Quicksand',sans-serif; }
+.wallpaper-message {
+  color: #8d496a;
+  font: italic 600 12px 'Playfair Display',serif;
+}
+.wallpaper-xoxo {
+  color: #b75a89;
+  font: 10px 'DM Mono',monospace;
+  letter-spacing: 3px;
+}
+.wallpaper-heart {
+  color: #d66b9e;
+  font-size: 24px;
+}
+.phone-key { cursor: default; }
+.phone-key:hover, .phone-key:active { transform: none; box-shadow: 0 3px 0 #c95d96,inset 0 2px 3px #fff; }
+@media(max-width:900px) {
+  .site-header { flex-wrap: wrap; }
+  .site-header .navigation {
+    order: 3;
+    width: 100%;
+    gap: 18px;
+  }
+}
+@media(max-width:600px) {
+  .site-header .navigation {
+    display: flex !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 18px;
+  }
+  .site-header .nav-link { font-size: 10px; }
+}

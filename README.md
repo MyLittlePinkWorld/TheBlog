@@ -29,3 +29,6 @@ The flip phone now has a taller body, a cleaner mini-site screen, and a complete
 
 
 Navigation has been moved into the flip phone's mini website. The mini-site tabs are editorial text links rather than rounded buttons; the phone screen is intentionally more minimal.
+
+
+Design correction: the flip phone is decorative only for this stage. Its screen shows a minimal Y2K wallpaper, not a miniature copy of the full website. The real website navigation is restored in the main header and links to the page sections. Phone-key actions and new-post notifications are intentionally left for a later stage.
