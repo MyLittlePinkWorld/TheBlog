@@ -164,31 +164,37 @@
   }
 
   // LOGIN
-  loginForm.addEventListener("submit", async event => {
-    event.preventDefault();
+ 
+  // LOGIN
+  if (loginForm) {
+    loginForm.addEventListener("submit", async event => {
+      event.preventDefault();
 
-    const button = document.getElementById("login-button");
-    button.disabled = true;
-    loginNotice.textContent = "Signing in...";
+      const button = document.getElementById("login-button");
+      button.disabled = true;
+      loginNotice.textContent = "Signing in...";
 
-    const email = document.getElementById("email").value;
-    const password = document.getElementById("password").value;
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
 
-    const { error } = await supabaseClient.auth.signInWithPassword({
-      email,
-      password
+      const { error } = await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      button.disabled = false;
+
+      if (error) {
+        loginNotice.textContent =
+          "Login failed. Check your email and password.";
+        return;
+      }
+
+      await checkSession();
     });
-
-    button.disabled = false;
-
-    if (error) {
-      loginNotice.textContent =
-        "Login failed. Check your email and password.";
-      return;
-    }
-
-    await checkSession();
-  });
+  } else {
+    console.error("Login form not found!");
+  }
 
   // CHECK LOGIN SESSION
   async function checkSession() {
@@ -204,14 +210,26 @@
   }
 
   // LOG OUT
-  document.getElementById("logout-button").addEventListener("click", async () => {
-    await supabaseClient.auth.signOut();
-    showLogin();
-    loginNotice.textContent = "You have been logged out.";
-  });
+  const logoutButton = document.getElementById("logout-button");
+
+  if (logoutButton) {
+    logoutButton.addEventListener("click", async () => {
+      await supabaseClient.auth.signOut();
+      showLogin();
+      loginNotice.textContent = "You have been logged out.";
+    });
+  } else {
+    console.error("Logout button not found!");
+  }
 
   // REFRESH INBOX
-  document.getElementById("refresh-button").addEventListener("click", loadMessages);
+  const refreshButton = document.getElementById("refresh-button");
+
+  if (refreshButton) {
+    refreshButton.addEventListener("click", loadMessages);
+  } else {
+    console.error("Refresh button not found!");
+  }
 
   // START
   if (!supabaseClient) {
@@ -221,4 +239,5 @@
   } else {
     checkSession();
   }
+
 </script>
