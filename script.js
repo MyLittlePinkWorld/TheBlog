@@ -13,9 +13,13 @@ function showPage(page) {
     if (active) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   });
-  history.replaceState(null, '', `#${page}`);
+   history.replaceState(null, '', `#${page}`);
   window.scrollTo({ top: 0, behavior: 'smooth' });
-}
+
+  if (page === "gossip" || page === "lifestyle-advice") {
+    loadPublishedPosts();
+  }
+
 
 navLinks.forEach(link => link.addEventListener('click', event => {
   event.preventDefault();
