@@ -89,3 +89,81 @@ if (contactForm) {
     }
   });
 }
+  
+async function loadPublishedPosts() {
+  const gossipContainer = document.getElementById("gossip-posts");
+  const lifestyleContainer = document.getElementById("lifestyle-posts");
+
+  if (!window.blogSupabase || !gossipContainer || !lifestyleContainer) {
+    console.error("Blog containers or Supabase connection missing.");
+    return;
+  }
+
+  gossipContainer.textContent = "Loading stories...";
+  lifestyleContainer.textContent = "Loading advice...";
+
+  const { data, error } = await window.blogSupabase
+    .from("visitor_messages")
+    .select("id, subject, category, message, initials, created_at")
+    .eq("status", "approved")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error("Could not load published posts:", error);
+    gossipContainer.textContent = "Stories couldn't be loaded.";
+    lifestyleContainer.textContent = "Advice couldn't be loaded.";
+    return;
+  }
+
+  gossipContainer.replaceChildren();
+  lifestyleContainer.replaceChildren();
+
+  function createPost(post) {
+    const article = document.createElement("article");
+    article.className = "editorial-card";
+
+    const category = document.createElement("p");
+    category.className = "post-category";
+    category.textContent = post.category === "gossip"
+      ? "GOSSIP"
+      : "LIFESTYLE ADVICE";
+
+    const heading = document.createElement("h2");
+    heading.textContent = post.subject;
+
+    const paragraph = document.createElement("p");
+    paragraph.className = "message-text";
+    paragraph.textContent = post.message;
+
+    const author = document.createElement("p");
+    author.className = "post-category";
+    author.textContent = "Submitted by " + post.initials;
+
+    const date = document.createElement("p");
+    date.className = "post-category";
+    date.textContent = new Date(post.created_at).toLocaleDateString();
+
+    article.append(category, heading, paragraph, author, date);
+
+    return article;
+  }
+
+  data.forEach(post => {
+    if (post.category === "gossip") {
+      gossipContainer.appendChild(createPost(post));
+    }
+
+    if (post.category === "lifestyle_advice") {
+      lifestyleContainer.appendChild(createPost(post));
+    }
+  });
+
+  if (gossipContainer.children.length === 0) {
+    gossipContainer.textContent = "No gossip just yet. Check back soon ♡";
+  }
+
+  if (lifestyleContainer.children.length === 0) {
+    lifestyleContainer.textContent = "No lifestyle advice just yet. Check back soon ♡";
+  }
+}
+
