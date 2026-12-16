@@ -180,13 +180,32 @@ if (contactForm) {
   });
 }
 
+
+let accountUpdateNumber = 0;
+
 async function updateAccountArea() {
   const accountArea = document.getElementById("account-area");
 
   if (!accountArea || !window.blogSupabase) return;
 
+  const updateNumber = ++accountUpdateNumber;
+
   const { data } = await window.blogSupabase.auth.getSession();
   const session = data.session;
+
+  let username = null;
+
+  if (session) {
+    const { data: profile } = await window.blogSupabase
+      .from("profiles")
+      .select("username")
+      .eq("id", session.user.id)
+      .maybeSingle();
+
+    username = profile?.username || "member";
+  }
+
+  if (updateNumber !== accountUpdateNumber) return;
 
   accountArea.replaceChildren();
 
@@ -199,16 +218,9 @@ async function updateAccountArea() {
     return;
   }
 
-  const { data: profile } = await window.blogSupabase
-    .from("profiles")
-    .select("username")
-    .eq("id", session.user.id)
-    .maybeSingle();
-
   const welcome = document.createElement("span");
   welcome.className = "account-welcome";
-  welcome.textContent = "♡ Welcome, " +
-    (profile?.username || "member");
+  welcome.textContent = "♡ Welcome, " + username;
 
   const logout = document.createElement("button");
   logout.className = "account-link";
@@ -219,10 +231,7 @@ async function updateAccountArea() {
 
     if (error) {
       alert("Could not log out. Please try again.");
-      return;
     }
-
-    updateAccountArea();
   });
 
   accountArea.append(welcome, logout);
@@ -233,4 +242,5 @@ updateAccountArea();
 window.blogSupabase.auth.onAuthStateChange(() => {
   updateAccountArea();
 });
+
 
