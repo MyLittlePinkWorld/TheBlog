@@ -28,3 +28,11 @@ document.querySelectorAll('[data-go]').forEach(button => {
 
 const initialPage = location.hash.replace('#', '');
 showPage(['home','gossip','lifestyle-advice','contact'].includes(initialPage) ? initialPage : 'home');
+const messageBox = document.getElementById("message");
+
+if (messageBox) {
+  messageBox.addEventListener("input", () => {
+    messageBox.style.height = "auto";
+    messageBox.style.height = messageBox.scrollHeight + "px";
+  });
+}
