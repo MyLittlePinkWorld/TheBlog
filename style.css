@@ -873,4 +873,11 @@ footer { padding:18px;text-align:center;background:#f8e1ed;color:#9c5278;font:11
   border-bottom: 2px solid #c65b91 !important;
 }
 
+.site-shell {
+  width: 100%;
+  max-width: 1440px;
+}
 
+body {
+  width: 100%;
+}
