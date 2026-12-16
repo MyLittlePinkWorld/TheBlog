@@ -36,3 +36,52 @@ if (messageBox) {
     messageBox.style.height = messageBox.scrollHeight + "px";
   });
 }
+const contactForm = document.getElementById("contact-form");
+
+if (contactForm) {
+  contactForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const status = document.getElementById("form-status");
+    const submitButton = contactForm.querySelector('button[type="submit"]');
+
+    const formData = new FormData(contactForm);
+
+    const message = {
+      initials: formData.get("initials").trim(),
+      country: formData.get("country").trim() || null,
+      subject: formData.get("subject").trim(),
+      category: formData.get("category"),
+      message: formData.get("message").trim(),
+      status: "pending"
+    };
+
+    if (!window.blogSupabase) {
+      status.textContent = "Something went wrong. Please try again later.";
+      return;
+    }
+
+    submitButton.disabled = true;
+    status.textContent = "Sending your message...";
+
+    try {
+      const { error } = await window.blogSupabase
+        .from("visitor_messages")
+        .insert([message]);
+
+      if (error) throw error;
+
+      status.textContent = "Your message has been received! Thank you ♡";
+      contactForm.reset();
+
+      if (messageBox) {
+        messageBox.style.height = "";
+      }
+    } catch (error) {
+      console.error("Message submission error:", error);
+      status.textContent = "Oops! Your message couldn't be sent. Please try again.";
+    } finally {
+      submitButton.disabled = false;
+    }
+  });
+}
