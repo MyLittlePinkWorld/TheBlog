@@ -1,0 +1,19 @@
+# the blog ♡
+
+A responsive Y2K-inspired pink lifestyle blog starter.
+
+## Preview locally
+Open `index.html` in a browser.
+
+## Publish with GitHub Pages
+1. Create a GitHub repository named `the-blog`.
+2. Upload `index.html`, `style.css`, `script.js`, and this README.
+3. In the repository, open **Settings → Pages**.
+4. Under **Build and deployment**, choose **Deploy from a branch**.
+5. Choose **main** and **/(root)**, then Save.
+6. Your site will appear at `https://YOUR-USERNAME.github.io/the-blog/`.
+
+## Personalize
+- Replace `[your name]` in `index.html`.
+- Change the sample post titles and descriptions.
+- Replace `hello@example.com` with an email address you want visitors to use.
