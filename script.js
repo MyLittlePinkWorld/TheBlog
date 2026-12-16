@@ -25,34 +25,43 @@ async function loadPublishedPosts() {
   gossipContainer.replaceChildren();
   lifestyleContainer.replaceChildren();
 
-  function createPost(post) {
-    const article = document.createElement("article");
-    article.className = "editorial-card";
+  
+function createPost(post) {
+  const article = document.createElement("article");
+  article.className = "editorial-card";
 
-    const category = document.createElement("p");
-    category.className = "post-category";
-    category.textContent = post.category === "gossip"
-      ? "GOSSIP"
-      : "LIFESTYLE ADVICE";
+  const category = document.createElement("p");
+  category.className = "post-category";
+  category.textContent = post.category === "gossip"
+    ? "GOSSIP"
+    : "LIFESTYLE ADVICE";
 
-    const heading = document.createElement("h2");
-    heading.textContent = post.subject;
+  const heading = document.createElement("h2");
+  heading.textContent = post.subject;
 
-    const paragraph = document.createElement("p");
-    paragraph.className = "message-text";
-    paragraph.textContent = post.message;
+  const paragraph = document.createElement("p");
+  paragraph.className = "message-text";
+  paragraph.textContent = post.message;
 
-    const author = document.createElement("p");
-    author.className = "post-category";
-    author.textContent = "Submitted by " + post.initials;
+  const meta = document.createElement("div");
+  meta.className = "post-meta";
 
-    const date = document.createElement("p");
-    date.className = "post-category";
-    date.textContent = new Date(post.created_at).toLocaleDateString();
+  const author = document.createElement("span");
+  author.textContent = "SUBMITTED BY " + post.initials;
 
-    article.append(category, heading, paragraph, author, date);
-    return article;
+  if (post.country && post.country.trim()) {
+    author.textContent += " · " + post.country.trim().toUpperCase();
   }
+
+  const date = document.createElement("span");
+  date.textContent = new Date(post.created_at).toLocaleDateString("en-GB");
+
+  meta.append(author, date);
+  article.append(category, heading, paragraph, meta);
+
+  return article;
+}
+
 
   data.forEach(post => {
     if (post.category === "gossip") {
