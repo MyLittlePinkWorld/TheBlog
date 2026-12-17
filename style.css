@@ -920,14 +920,79 @@ footer { padding:18px;text-align:center;background:#f8e1ed;color:#9c5278;font:11
   }
 }
 
-/* FINAL WEBSITE SIZE FIX */
+
+/* THE BLOG — COMPACT Y2K LAYOUT */
 
 .site-shell {
-  width: 75% !important;
+  width: 72% !important;
   max-width: 1250px !important;
-  min-width: 0 !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
+  min-width: 0;
+  margin: 0 auto;
+}
+
+/* RESTORE TOP NAVIGATION */
+
+.window-top {
+  min-height: 54px;
+  position: relative;
+}
+
+.window-top .top-navigation {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  gap: 30px;
+  white-space: nowrap;
+}
+
+.window-top .top-navigation .nav-link {
+  display: inline-flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  color: #70445b !important;
+  font-size: 13px !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 10px 0 !important;
+}
+
+.window-top .top-navigation .nav-link.active {
+  color: #c65b91 !important;
+  border-bottom: 2px solid #c65b91 !important;
+}
+
+/* SMALLER HOMEPAGE */
+
+.hero {
+  min-height: 380px !important;
+  padding: 20px 5% !important;
+}
+
+.phone-wrap {
+  min-height: 300px !important;
+}
+
+.flip-phone {
+  transform: scale(.75) rotate(-9deg) !important;
+}
+
+.hero h1 {
+  font-size: clamp(45px, 5vw, 72px) !important;
+}
+
+/* SMALLER INNER PAGES */
+
+.inner-page {
+  padding: 45px 5% 55px !important;
+}
+
+.page-heading h1 {
+  font-size: clamp(42px, 5vw, 70px);
 }
 
 @media (max-width: 900px) {
@@ -939,5 +1004,13 @@ footer { padding:18px;text-align:center;background:#f8e1ed;color:#9c5278;font:11
 @media (max-width: 600px) {
   .site-shell {
     width: 100% !important;
+  }
+
+  .window-top .top-navigation {
+    gap: 9px;
+  }
+
+  .window-top .top-navigation .nav-link {
+    font-size: 9px !important;
   }
 }
