@@ -920,3 +920,24 @@ footer { padding:18px;text-align:center;background:#f8e1ed;color:#9c5278;font:11
   }
 }
 
+/* FINAL WEBSITE SIZE FIX */
+
+.site-shell {
+  width: 75% !important;
+  max-width: 1250px !important;
+  min-width: 0 !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+@media (max-width: 900px) {
+  .site-shell {
+    width: 94% !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .site-shell {
+    width: 100% !important;
+  }
+}
