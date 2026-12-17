@@ -26,7 +26,7 @@ body {
 .hero { position:relative; min-height:480px; display:grid; grid-template-columns: .95fr 1.05fr; align-items:center; padding:38px 7%; overflow:hidden; background:radial-gradient(ellipse at 70% 45%,#fff8fc 0,#fce5f0 55%,#f8d5e6 100%); }
 .hero:before,.hero:after { content:""; position:absolute; width:150%; height:1px; left:-20%; background:#fff9; transform:rotate(-17deg); box-shadow:0 0 18px #fff; }.hero:before{top:22%;}.hero:after{top:76%;}
 .hero-glow { position:absolute; inset:0; background:radial-gradient(ellipse at 25% 60%,#fff8 0,transparent 35%); pointer-events:none; }
-.phone-wrap { position:relative; z-index:1; display:flex; justify-content:center; align-items:center; min-height:390px; perspective:900px; }
+.phone-wrap { position:relative; :1; display:flex; justify-content:center; align-items:center; min-height:390px; perspective:900px; }
 .flip-phone { width:220px; transform:rotate(-9deg); filter:drop-shadow(18px 22px 18px #9c4a7540); transition:transform .35s; }
 .flip-phone:hover { transform:rotate(-4deg) translateY(-8px); }
 .phone-top { height:260px; padding:25px 19px 18px; border:5px solid #f5a8cc; border-radius:55px 55px 34px 34px; background:linear-gradient(125deg,#ffd9ec,#e979b1 42%,#ffcbe3 72%,#d95f9c); box-shadow:inset 5px 5px 12px #fff9,inset -5px -5px 12px #b8498050,0 0 0 2px #fff8; }
@@ -1033,13 +1033,28 @@ footer { padding:18px;text-align:center;background:#f8e1ed;color:#9c5278;font:11
   overflow: visible;
 }
 
+/* Small, curved and connected speech-bubble tail */
+.message-bubble::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  left: 22px;
+  bottom: -13px;
+  width: 34px;
+  height: 25px;
+  background: linear-gradient(135deg, #ffd9eb, #f5acd0);
+  border-left: 2px solid white;
+  border-bottom: 2px solid white;
+  border-radius: 0 0 0 85%;
+  transform: skewX(-25deg);
+}
 
-
-/* Mirror the tail on bubbles aligned to the right */
 .message-bubble:nth-child(even)::after {
   left: auto;
-  right: -98px;
-  transform: scaleX(-1);
+  right: 22px;
+  transform: scaleX(-1) skewX(-25deg);
+  background: linear-gradient(135deg, #fce3f0, #efb4d2);
 }
 
 
