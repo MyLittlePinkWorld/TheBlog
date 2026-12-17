@@ -1056,26 +1056,6 @@ footer { padding:18px;text-align:center;background:#f8e1ed;color:#9c5278;font:11
 }
 
 
-.message-bubble::after {
-  content: "";
-  position: absolute;
-  bottom: -19px;
-  left: 35px;
-  width: 28px;
-  height: 28px;
-  background: #f5b5d5;
-  border-right: 2px solid white;
-  border-bottom: 2px solid white;
-  transform: skewY(-35deg) rotate(15deg);
-  border-radius: 0 0 8px 0;
-}
-
-.message-bubble:nth-child(even)::after {
-  left: auto;
-  right: 35px;
-  transform: skewY(35deg) rotate(-15deg);
-}
-
 .message-bubble:hover {
   transform: translateY(-4px) rotate(-0.4deg);
   box-shadow:
@@ -1159,50 +1139,5 @@ footer { padding:18px;text-align:center;background:#f8e1ed;color:#9c5278;font:11
   }
 }
 
-/* CONNECTED Y2K SPEECH BUBBLE TAIL */
-.message-bubble {
-  position: relative;
-  isolation: isolate;
-  overflow: visible;
-  margin-bottom: 14px;
-}
 
-.message-bubble > * {
-  position: relative;
-  z-index: 2;
-}
-
-/* Tail: same glossy finish, tucked underneath the balloon */
-.message-bubble::after {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  width: 25px;
-  height: 25px;
-  left: 34px;
-  bottom: -12px;
-  background: linear-gradient(
-    135deg,
-    #fffafd 0%,
-    #ffd9eb 48%,
-    #f5acd0 100%
-  );
-  border-right: 2px solid #fff;
-  border-bottom: 2px solid #fff;
-  border-radius: 0 0 5px 0;
-  transform: rotate(45deg);
-}
-
-/* Alternate the tail for bubbles on the right */
-.message-bubble:nth-child(even)::after {
-  left: auto;
-  right: 34px;
-  background: linear-gradient(
-    135deg,
-    #fffafd 0%,
-    #fce3f0 48%,
-    #efb4d2 100%
-  );
-  transform: rotate(45deg);
-}
 
