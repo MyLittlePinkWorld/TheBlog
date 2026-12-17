@@ -1037,7 +1037,7 @@ footer { padding:18px;text-align:center;background:#f8e1ed;color:#9c5278;font:11
 .message-bubble::after {
   content: "";
   position: absolute;
-  z-index: -1;
+  z-index: 0;
   pointer-events: none;
   width: 110px;
   height: 130px;
@@ -1169,7 +1169,7 @@ footer { padding:18px;text-align:center;background:#f8e1ed;color:#9c5278;font:11
 
 .message-bubble > * {
   position: relative;
-  z-index: 1;
+  z-index: 2;
 }
 
 /* Tail: same glossy finish, tucked underneath the balloon */
