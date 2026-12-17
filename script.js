@@ -26,41 +26,68 @@ async function loadPublishedPosts() {
   lifestyleContainer.replaceChildren();
 
   
+
 function createPost(post) {
   const article = document.createElement("article");
-  article.className = "editorial-card";
+  article.className = "message-bubble";
 
-  const category = document.createElement("p");
-  category.className = "post-category";
+  const bubbleTop = document.createElement("div");
+  bubbleTop.className = "bubble-top";
+
+  const category = document.createElement("span");
   category.textContent = post.category === "gossip"
-    ? "GOSSIP"
-    : "LIFESTYLE ADVICE";
+    ? "★ GOSSIP ★"
+    : "♡ LIFESTYLE ADVICE ♡";
+
+  const sparkle = document.createElement("span");
+  sparkle.textContent = "✧";
+  sparkle.className = "bubble-sparkle";
+
+  bubbleTop.append(category, sparkle);
 
   const heading = document.createElement("h2");
+  heading.className = "bubble-title";
   heading.textContent = post.subject;
 
   const paragraph = document.createElement("p");
-  paragraph.className = "message-text";
+  paragraph.className = "bubble-message";
   paragraph.textContent = post.message;
 
+  const divider = document.createElement("div");
+  divider.className = "bubble-divider";
+
   const meta = document.createElement("div");
-  meta.className = "post-meta";
+  meta.className = "bubble-meta";
 
   const author = document.createElement("span");
-  author.textContent = "SUBMITTED BY " + post.initials;
+  author.textContent = "♡ " + post.initials;
 
   if (post.country && post.country.trim()) {
     author.textContent += " · " + post.country.trim().toUpperCase();
   }
 
   const date = document.createElement("span");
-  date.textContent = new Date(post.created_at).toLocaleDateString("en-GB");
+  date.textContent = new Date(post.created_at)
+    .toLocaleDateString("en-GB");
 
   meta.append(author, date);
-  article.append(category, heading, paragraph, meta);
+
+  const bubbleFooter = document.createElement("div");
+  bubbleFooter.className = "bubble-footer";
+  bubbleFooter.textContent = "XOXO ♡";
+
+  article.append(
+    bubbleTop,
+    heading,
+    paragraph,
+    divider,
+    meta,
+    bubbleFooter
+  );
 
   return article;
 }
+
 
 
   data.forEach(post => {
