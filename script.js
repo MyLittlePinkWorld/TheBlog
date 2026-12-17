@@ -141,14 +141,17 @@ if (contactForm) {
     const submitButton = contactForm.querySelector('button[type="submit"]');
     const formData = new FormData(contactForm);
 
-    const message = {
-      initials: formData.get("initials").trim(),
-      country: formData.get("country").trim() || null,
-      subject: formData.get("subject").trim(),
-      category: formData.get("category"),
-      message: formData.get("message").trim(),
-      status: "pending"
-    };
+
+const message = {
+  initials: formData.get("initials").trim(),
+  country: formData.get("country").trim() || null,
+  subject: formData.get("subject").trim(),
+  category: formData.get("category"),
+  message: formData.get("message").trim(),
+  comments_enabled: formData.get("comments_enabled") === "on",
+  status: "pending"
+};
+
 
     if (!window.blogSupabase) {
       status.textContent = "Something went wrong. Please try again later.";
