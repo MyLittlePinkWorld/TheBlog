@@ -1514,3 +1514,58 @@ padding: 16px 22px;
   }
 }
 
+
+/* ♡ ALTERNATING LEFT & RIGHT MAGAZINE POSTS ♡ */
+
+#gossip-posts,
+#lifestyle-posts {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 20px !important;
+  max-width: 900px !important;
+  margin: 30px auto !important;
+  padding: 10px 3% !important;
+}
+
+/* LEFT — LIGHT PINK */
+#gossip-posts > .message-bubble:nth-child(odd),
+#lifestyle-posts > .message-bubble:nth-child(odd) {
+  align-self: flex-start !important;
+  width: 76% !important;
+  background: linear-gradient(120deg, #fffafd, #fce8f1) !important;
+  border: 1px solid #f0cddd !important;
+  border-radius: 18px 18px 18px 5px !important;
+  margin-right: auto !important;
+}
+
+/* RIGHT — DEEPER PINK */
+#gossip-posts > .message-bubble:nth-child(even),
+#lifestyle-posts > .message-bubble:nth-child(even) {
+  align-self: flex-end !important;
+  width: 76% !important;
+  background: linear-gradient(120deg, #f5c9df, #eeb3d0) !important;
+  border: 1px solid #e5a5c5 !important;
+  border-radius: 18px 18px 5px 18px !important;
+  margin-left: auto !important;
+  box-shadow: 0 5px 16px #a84c7c20 !important;
+}
+
+/* A LITTLE MORE CONTRAST ON RIGHT POSTS */
+#gossip-posts > .message-bubble:nth-child(even) .bubble-title,
+#lifestyle-posts > .message-bubble:nth-child(even) .bubble-title {
+  color: #a63e75 !important;
+}
+
+#gossip-posts > .message-bubble:nth-child(even) .bubble-message,
+#lifestyle-posts > .message-bubble:nth-child(even) .bubble-message {
+  color: #65334e !important;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  #gossip-posts > .message-bubble,
+  #lifestyle-posts > .message-bubble {
+    width: 90% !important;
+  }
+}
