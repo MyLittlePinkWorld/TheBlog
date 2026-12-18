@@ -1624,3 +1624,164 @@ button.phone-key:active {
   background: transparent;
 }
 
+
+/* =========================================
+   THE BLOG — HOMEPAGE PHONE LAYOUT FIX
+   ========================================= */
+
+/* Keep the original two-column homepage */
+.hero {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  align-items: center !important;
+  gap: 30px !important;
+  min-height: 600px !important;
+  padding: 45px 6% !important;
+  overflow: hidden;
+}
+
+/* Phone area */
+.phone-wrap {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: center !important;
+  min-height: 520px !important;
+  width: 100% !important;
+  padding-top: 35px !important;
+}
+
+/* Instruction above phone */
+.phone-instruction {
+  position: absolute !important;
+  top: 0 !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: 100% !important;
+  text-align: center !important;
+  margin: 0 !important;
+  color: #a85c80 !important;
+  font: 10px 'DM Mono', monospace !important;
+  letter-spacing: 1.2px !important;
+  white-space: nowrap;
+  z-index: 5;
+}
+
+/* Phone size and position */
+.flip-phone {
+  flex-shrink: 0 !important;
+  width: 252px !important;
+  transform: scale(.85) rotate(-5deg) !important;
+  transform-origin: center center !important;
+  margin: 0 !important;
+}
+
+.flip-phone:hover {
+  transform: scale(.87) rotate(-2deg) translateY(-4px) !important;
+}
+
+/* Keep keypad inside the phone */
+.phone-base .keypad {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  grid-auto-rows: 43px !important;
+  gap: 8px !important;
+  width: 100% !important;
+  max-width: 180px !important;
+  margin: 0 auto !important;
+}
+
+/* Each key */
+.phone-base .keypad > .phone-key {
+  width: 100% !important;
+  height: 43px !important;
+  min-width: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 1px !important;
+  padding: 0 !important;
+  border: 1px solid #d66b9e !important;
+  border-radius: 12px !important;
+  background: linear-gradient(145deg,#fff8fc,#ed9fc4) !important;
+  color: #8f315f !important;
+  box-shadow: 0 3px 0 #c95d96,
+              inset 0 2px 3px #fff !important;
+  box-sizing: border-box !important;
+}
+
+/* Number and letters inside each key */
+.phone-base .keypad > .phone-key > span {
+  display: block !important;
+  height: auto !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font: 600 15px 'Quicksand', sans-serif !important;
+}
+
+.phone-base .keypad > .phone-key > small {
+  display: block !important;
+  min-height: 7px !important;
+  font: 6px 'Quicksand', sans-serif !important;
+  letter-spacing: .8px;
+}
+
+/* Only number 1 is interactive */
+.phone-base button.phone-key {
+  cursor: pointer !important;
+}
+
+.phone-base button.phone-key:hover {
+  transform: translateY(-3px) !important;
+}
+
+.phone-base button.phone-key:active {
+  transform: translateY(2px) !important;
+}
+
+/* Keep the homepage title on the right */
+.hero-copy {
+  position: relative !important;
+  z-index: 2 !important;
+  text-align: center !important;
+}
+
+/* Tablet and mobile */
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr 1fr !important;
+    min-height: 540px !important;
+    gap: 10px !important;
+  }
+
+  .flip-phone {
+    transform: scale(.72) rotate(-5deg) !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    grid-template-columns: 1fr !important;
+    min-height: auto !important;
+    padding: 35px 18px !important;
+  }
+
+  .phone-wrap {
+    min-height: 490px !important;
+  }
+
+  .flip-phone {
+    transform: scale(.72) rotate(-5deg) !important;
+  }
+
+  .hero-copy {
+    padding-top: 15px !important;
+  }
+
+  .phone-instruction {
+    font-size: 9px !important;
+  }
+}
