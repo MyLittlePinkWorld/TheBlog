@@ -1149,3 +1149,141 @@ padding: 16px 22px;
     width: 94% !important;
   }
 }
+
+/* ♡ PRETTY GOSSIP GIRL INTERACTIONS ♡ */
+
+.post-interactions {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #e8bfd2;
+}
+
+/* LIKE BUTTON */
+.like-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 17px;
+  border: 1px solid #e7b5cc;
+  border-radius: 30px;
+  background: #fff7fb;
+  color: #a64f7c;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.like-button:hover {
+  background: #f8d8e8;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px #c46b9625;
+}
+
+.like-button.liked {
+  background: #d986ad;
+  color: white;
+  border-color: #d986ad;
+}
+
+/* COMMENTS SECTION */
+.comments-area {
+  margin-top: 24px;
+}
+
+.comments-area h3 {
+  color: #86516c;
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  margin-bottom: 16px;
+}
+
+/* INDIVIDUAL COMMENTS */
+.comment-item {
+  background: #fff8fb;
+  border: 1px solid #f0d3e1;
+  border-radius: 15px;
+  padding: 13px 16px;
+  margin: 10px 0;
+  box-shadow: 0 3px 10px #a94d7510;
+}
+
+.comment-item strong {
+  display: block;
+  color: #bd6b91;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.comment-item p {
+  color: #76566a;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* COMMENT FORM */
+.comment-form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.comment-form textarea {
+  width: 100%;
+  min-height: 85px;
+  box-sizing: border-box;
+  padding: 13px 16px;
+  border: 1px solid #e8bfd2;
+  border-radius: 15px;
+  background: #fffafd;
+  color: #76566a;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 14px;
+  resize: vertical;
+  outline: none;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+
+.comment-form textarea:focus {
+  border-color: #cf83a8;
+  box-shadow: 0 0 0 3px #f6dce9;
+}
+
+.comment-form textarea::placeholder {
+  color: #c18da7;
+}
+
+/* POST COMMENT BUTTON */
+.comment-form button {
+  align-self: flex-end;
+  padding: 10px 19px;
+  border: none;
+  border-radius: 25px;
+  background: linear-gradient(135deg, #d98db1, #bd6794);
+  color: white;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 10px #bd679430;
+  transition: all 0.2s ease;
+}
+
+.comment-form button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px #bd679445;
+}
+
+/* STATUS TEXT */
+.interaction-status {
+  color: #a66c89;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 12px;
+  margin-top: 9px;
+}
