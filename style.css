@@ -1653,17 +1653,17 @@ button.phone-key:active {
 }
 
 
-/* ♡ PHONE DESIGN FIX */
+
+/* ♡ FINAL PHONE LAYOUT ♡ */
 
 .phone-wrap {
   position: relative !important;
   display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
   justify-content: center !important;
+  align-items: center !important;
+  min-height: 480px !important;
   width: 100% !important;
-  min-height: 520px !important;
-  padding-top: 40px !important;
+  padding-top: 45px !important;
 }
 
 .phone-instruction {
@@ -1671,115 +1671,54 @@ button.phone-key:active {
   top: 5px !important;
   left: 50% !important;
   transform: translateX(-50%) !important;
-  width: max-content !important;
-  max-width: 100% !important;
+  white-space: nowrap !important;
   margin: 0 !important;
   color: #a85c80 !important;
   font: 10px 'DM Mono', monospace !important;
-  letter-spacing: 1.2px !important;
-  white-space: nowrap !important;
-  text-align: center !important;
-  z-index: 5;
-}
-
-.phone-instruction span {
-  color: #c65b91 !important;
-  font-weight: bold;
+  letter-spacing: 1px !important;
 }
 
 .flip-phone {
-  flex-shrink: 0 !important;
   width: 252px !important;
+  flex-shrink: 0 !important;
   transform: scale(.85) rotate(-5deg) !important;
-  transform-origin: center center !important;
 }
 
-/* KEYPAD: THREE COLUMNS, FOUR ROWS */
+/* Fit all 12 keys inside the phone */
+.phone-base {
+  height: 285px !important;
+  padding: 10px 17px 13px !important;
+}
 
 .phone-base .keypad {
   display: grid !important;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  grid-template-rows: repeat(4, 43px) !important;
+  grid-template-columns: repeat(3, 1fr) !important;
   gap: 8px !important;
-  width: 100% !important;
   max-width: 180px !important;
-  margin: 0 auto !important;
+  margin: auto !important;
 }
 
 .phone-base .keypad > .phone-key {
-  position: relative !important;
+  height: 43px !important;
+  width: 100% !important;
+  min-width: 0 !important;
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
   justify-content: center !important;
-  width: 100% !important;
-  height: 43px !important;
-  min-width: 0 !important;
-  padding: 0 !important;
   box-sizing: border-box !important;
-  border: 1px solid #d66b9e !important;
-  border-radius: 12px !important;
-  background: linear-gradient(145deg, #fff8fc, #ed9fc4) !important;
-  color: #8f315f !important;
-  box-shadow: 0 3px 0 #c95d96,
-              inset 0 2px 3px #fff !important;
-}
-
-.phone-base .keypad > .phone-key > span {
-  display: block !important;
-  font: 600 15px 'Quicksand', sans-serif !important;
-}
-
-.phone-base .keypad > .phone-key > small {
-  display: block !important;
-  font: 6px 'Quicksand', sans-serif !important;
 }
 
 .phone-base button.phone-key {
   cursor: pointer !important;
-  appearance: none !important;
-  -webkit-appearance: none !important;
-}
-
-.phone-base button.phone-key:hover {
-  transform: translateY(-3px) !important;
-}
-
-.phone-base button.phone-key:active {
-  transform: scale(.94) !important;
-}
-
-/* HOMEPAGE LAYOUT */
-
-@media (min-width: 901px) {
-  .hero {
-    display: grid !important;
-    grid-template-columns: 1fr 1fr !important;
-    align-items: center !important;
-    gap: 30px !important;
-  }
-}
-
-@media (max-width: 900px) {
-  .flip-phone {
-    transform: scale(.72) rotate(-5deg) !important;
-  }
 }
 
 @media (max-width: 600px) {
-  .hero {
-    grid-template-columns: 1fr !important;
-  }
-
   .phone-wrap {
-    min-height: 490px !important;
+    min-height: 520px !important;
   }
 
   .flip-phone {
     transform: scale(.72) rotate(-5deg) !important;
-  }
-
-  .phone-instruction {
-    font-size: 9px !important;
   }
 }
