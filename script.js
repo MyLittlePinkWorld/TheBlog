@@ -85,6 +85,238 @@ function createPost(post) {
     bubbleFooter
   );
 
+  // LIKE AND COMMENT FEATURES
+  setupPostInteractions(article, post);
+
+  async function setupPostInteractions(article, post) {
+    const supabase = window.blogSupabase;
+
+    const interactionArea = document.createElement("section");
+    interactionArea.className = "post-interactions";
+
+    // LIKE BUTTON
+    const likeButton = document.createElement("button");
+    likeButton.className = "like-button";
+    likeButton.type = "button";
+
+    const likeCount = document.createElement("span");
+    likeCount.className = "like-count";
+
+    const likeLabel = document.createElement("span");
+    likeLabel.textContent = "♡ Like";
+
+    likeButton.append(likeLabel, likeCount);
+
+    const likeStatus = document.createElement("p");
+    likeStatus.className = "interaction-status";
+
+    interactionArea.append(likeButton, likeStatus);
+
+    // COMMENTS AREA — only when enabled by the author
+    let commentsArea = null;
+
+    if (post.comments_enabled) {
+      commentsArea = document.createElement("div");
+      commentsArea.className = "comments-area";
+
+      const commentsTitle = document.createElement("h3");
+      commentsTitle.textContent = "♡ Comments";
+
+      const commentsList = document.createElement("div");
+      commentsList.className = "comments-list";
+
+      const commentForm = document.createElement("form");
+      commentForm.className = "comment-form";
+
+      const commentInput = document.createElement("textarea");
+      commentInput.placeholder = "Write a lovely comment...";
+      commentInput.maxLength = 1000;
+      commentInput.required = true;
+
+      const commentButton = document.createElement("button");
+      commentButton.type = "submit";
+      commentButton.textContent = "Post comment ♡";
+
+      const commentStatus = document.createElement("p");
+      commentStatus.className = "interaction-status";
+
+      commentForm.append(commentInput, commentButton);
+      commentsArea.append(
+        commentsTitle,
+        commentsList,
+        commentForm,
+        commentStatus
+      );
+
+      interactionArea.append(commentsArea);
+
+      commentForm.addEventListener("submit", async event => {
+        event.preventDefault();
+
+        const { data: sessionData } = await supabase.auth.getSession();
+        const session = sessionData.session;
+
+        if (!session) {
+          commentStatus.textContent = "Please log in to comment ♡";
+          return;
+        }
+
+        const content = commentInput.value.trim();
+        if (!content) return;
+
+        commentButton.disabled = true;
+        commentStatus.textContent = "Sending...";
+
+        try {
+          const { data: profile, error: profileError } = await supabase
+            .from("profiles")
+            .select("username")
+            .eq("id", session.user.id)
+            .single();
+
+          if (profileError) throw profileError;
+
+          const { error } = await supabase
+            .from("blog_comments")
+            .insert({
+              post_id: post.id,
+              user_id: session.user.id,
+              username: profile.username,
+              content
+            });
+
+          if (error) throw error;
+
+          commentInput.value = "";
+          commentStatus.textContent = "Comment posted! ♡";
+          await loadComments();
+        } catch (error) {
+          console.error("Comment error:", error);
+          commentStatus.textContent = "Could not post comment. Please try again.";
+        } finally {
+          commentButton.disabled = false;
+        }
+      });
+
+      async function loadComments() {
+        commentsList.replaceChildren();
+
+        const { data, error } = await supabase
+          .from("blog_comments")
+          .select("id, username, content, created_at")
+          .eq("post_id", post.id)
+          .order("created_at", { ascending: true });
+
+        if (error) {
+          console.error("Could not load comments:", error);
+          return;
+        }
+
+        if (!data.length) {
+          commentsList.textContent = "No comments yet ♡";
+          return;
+        }
+
+        data.forEach(comment => {
+          const item = document.createElement("div");
+          item.className = "comment-item";
+
+          const author = document.createElement("strong");
+          author.textContent = comment.username;
+
+          const text = document.createElement("p");
+          text.textContent = comment.content;
+
+          item.append(author, text);
+          commentsList.append(item);
+        });
+      }
+
+      await loadComments();
+
+      const { data: commentSession } = await supabase.auth.getSession();
+
+      if (!commentSession.session) {
+        commentInput.placeholder = "Log in to leave a comment ♡";
+      }
+    }
+
+    // LOAD LIKES
+    async function loadLikes() {
+      const { data, error } = await supabase
+        .from("blog_likes")
+        .select("user_id")
+        .eq("post_id", post.id);
+
+      if (error) {
+        console.error("Could not load likes:", error);
+        return;
+      }
+
+      likeCount.textContent = ` (${data.length})`;
+
+      const { data: sessionData } = await supabase.auth.getSession();
+      const userId = sessionData.session?.user.id;
+
+      const liked = userId && data.some(like => like.user_id === userId);
+
+      likeLabel.textContent = liked ? "♥ Liked" : "♡ Like";
+      likeButton.classList.toggle("liked", Boolean(liked));
+    }
+
+    likeButton.addEventListener("click", async () => {
+      const { data: sessionData } = await supabase.auth.getSession();
+      const session = sessionData.session;
+
+      if (!session) {
+        likeStatus.textContent = "Please log in to like posts ♡";
+        return;
+      }
+
+      likeButton.disabled = true;
+
+      try {
+        const { data: existingLike, error: findError } = await supabase
+          .from("blog_likes")
+          .select("id")
+          .eq("post_id", post.id)
+          .eq("user_id", session.user.id)
+          .maybeSingle();
+
+        if (findError) throw findError;
+
+        if (existingLike) {
+          const { error } = await supabase
+            .from("blog_likes")
+            .delete()
+            .eq("id", existingLike.id);
+
+          if (error) throw error;
+        } else {
+          const { error } = await supabase
+            .from("blog_likes")
+            .insert({
+              post_id: post.id,
+              user_id: session.user.id
+            });
+
+          if (error) throw error;
+        }
+
+        likeStatus.textContent = "";
+        await loadLikes();
+      } catch (error) {
+        console.error("Like error:", error);
+        likeStatus.textContent = "Could not update like. Please try again.";
+      } finally {
+        likeButton.disabled = false;
+      }
+    });
+
+    article.append(interactionArea);
+    await loadLikes();
+  }
+
   return article;
 }
 
