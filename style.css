@@ -1569,3 +1569,33 @@ padding: 16px 22px;
     width: 90% !important;
   }
 }
+.phone-instruction {
+  text-align: center;
+  color: #a85c80;
+  font: 11px 'DM Mono', monospace;
+  letter-spacing: 1.5px;
+  margin-bottom: 18px;
+}
+
+.phone-instruction span {
+  color: #c65b91;
+  font-weight: bold;
+}
+
+button.phone-key {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: transform .2s ease, filter .2s ease;
+}
+
+button.phone-key:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.05);
+}
+
+button.phone-key:active {
+  transform: scale(.94);
+}
