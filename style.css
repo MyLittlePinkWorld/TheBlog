@@ -908,7 +908,7 @@ footer { padding:18px;text-align:center;background:#f8e1ed;color:#9c5278;font:11
   }
 
   .phone-wrap {
-    min-height: 270px;
+    min-height: px;
   }
 
   .flip-phone {
@@ -1018,8 +1018,8 @@ footer { padding:18px;text-align:center;background:#f8e1ed;color:#9c5278;font:11
 .message-bubble {
   position: relative;
   width: 82%;
-  min-height: 270px;
-  padding: 28px 34px 35px;
+  min-height: 0;
+padding: 16px 22px;
   border: 2px solid white;
   border-radius: 25px 25px 25px 8px;
   background: linear-gradient(135deg, #fffafd, #ffd9eb 55%, #f5acd0);
