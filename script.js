@@ -25,181 +25,143 @@ async function loadPublishedPosts() {
   gossipContainer.replaceChildren();
   lifestyleContainer.replaceChildren();
 
-  
+  function createPost(post) {
+    const article = document.createElement("article");
+    article.className = "message-bubble";
 
-function createPost(post) {
-  const article = document.createElement("article");
-  article.className = "message-bubble";
+    const bubbleTop = document.createElement("div");
+    bubbleTop.className = "bubble-top";
 
-  const bubbleTop = document.createElement("div");
-  bubbleTop.className = "bubble-top";
+    const category = document.createElement("span");
+    category.textContent = post.category === "gossip"
+      ? "♡ GOSSIP ♡"
+      : "♡ LIFESTYLE ADVICE ♡";
 
-  const category = document.createElement("span");
-  category.textContent = post.category === "gossip"
-    ? "★ GOSSIP ★"
-    : "♡ LIFESTYLE ADVICE ♡";
+    const sparkle = document.createElement("span");
+    sparkle.className = "bubble-sparkle";
+    sparkle.textContent = "✧";
+    bubbleTop.append(category, sparkle);
 
-  const sparkle = document.createElement("span");
-  sparkle.textContent = "✧";
-  sparkle.className = "bubble-sparkle";
+    const heading = document.createElement("h2");
+    heading.className = "bubble-title";
+    heading.textContent = post.subject;
 
-  bubbleTop.append(category, sparkle);
+    const message = post.message || "";
+    const firstLine = message.split(/\r?\n/).find(line => line.trim()) || "";
+    const excerpt = document.createElement("p");
+    excerpt.className = "bubble-message post-excerpt";
+    excerpt.textContent = firstLine.length > 150
+      ? firstLine.slice(0, 147).trimEnd() + "…"
+      : firstLine;
 
-  const heading = document.createElement("h2");
-  heading.className = "bubble-title";
-  heading.textContent = post.subject;
+    const fullMessage = document.createElement("p");
+    fullMessage.className = "bubble-message full-message";
+    fullMessage.textContent = message;
+    fullMessage.hidden = true;
 
-  const paragraph = document.createElement("p");
-  paragraph.className = "bubble-message";
-  paragraph.textContent = post.message;
+    const readMore = document.createElement("button");
+    readMore.type = "button";
+    readMore.className = "read-more-button";
+    readMore.textContent = "Read more ♡";
+    readMore.hidden = message.length <= 150 && !/\r?\n/.test(message);
 
-  const divider = document.createElement("div");
-  divider.className = "bubble-divider";
+    readMore.addEventListener("click", () => {
+      const opening = fullMessage.hidden;
+      fullMessage.hidden = !opening;
+      excerpt.hidden = opening;
+      readMore.textContent = opening ? "Read less ♡" : "Read more ♡";
+    });
 
-  const meta = document.createElement("div");
-  meta.className = "bubble-meta";
+    const divider = document.createElement("div");
+    divider.className = "bubble-divider";
 
-  const author = document.createElement("span");
-  author.textContent = "♡ " + post.initials;
+    const meta = document.createElement("div");
+    meta.className = "bubble-meta";
 
-  if (post.country && post.country.trim()) {
-    author.textContent += " · " + post.country.trim().toUpperCase();
+    const author = document.createElement("span");
+    author.textContent = "♡ " + (post.initials || "ANONYMOUS");
+
+    if (post.country && post.country.trim()) {
+      author.textContent += " · " + post.country.trim().toUpperCase();
+    }
+
+    const date = document.createElement("span");
+    date.textContent = new Date(post.created_at).toLocaleDateString("en-GB");
+    meta.append(author, date);
+
+    const footer = document.createElement("div");
+    footer.className = "bubble-footer";
+    footer.textContent = "XOXO ♡";
+
+    article.append(
+      bubbleTop, heading, excerpt, fullMessage,
+      readMore, divider, meta, footer
+    );
+
+    setupPostInteractions(article, post);
+    return article;
   }
 
-  const date = document.createElement("span");
-  date.textContent = new Date(post.created_at)
-    .toLocaleDateString("en-GB");
-
-  meta.append(author, date);
-
-  const bubbleFooter = document.createElement("div");
-  bubbleFooter.className = "bubble-footer";
-  bubbleFooter.textContent = "XOXO ♡";
-
-  article.append(
-    bubbleTop,
-    heading,
-    paragraph,
-    divider,
-    meta,
-    bubbleFooter
-  );
-
-  // LIKE AND COMMENT FEATURES
-  setupPostInteractions(article, post);
-
-  async function setupPostInteractions(article, post) {
+  function setupPostInteractions(article, post) {
     const supabase = window.blogSupabase;
+    const area = document.createElement("section");
+    area.className = "post-interactions";
 
-    const interactionArea = document.createElement("section");
-    interactionArea.className = "post-interactions";
+    const actions = document.createElement("div");
+    actions.className = "post-action-row";
 
-    // LIKE BUTTON
     const likeButton = document.createElement("button");
-    likeButton.className = "like-button";
     likeButton.type = "button";
+    likeButton.className = "like-button";
+    likeButton.setAttribute("aria-label", "Like this post");
 
     const likeCount = document.createElement("span");
     likeCount.className = "like-count";
+    likeButton.append(document.createTextNode("♡ "), likeCount);
+    actions.append(likeButton);
 
-    const likeLabel = document.createElement("span");
-    likeLabel.textContent = "♡ Like";
-
-    likeButton.append(likeLabel, likeCount);
-
-    const likeStatus = document.createElement("p");
-    likeStatus.className = "interaction-status";
-
-    interactionArea.append(likeButton, likeStatus);
-
-    // COMMENTS AREA — only when enabled by the author
-    let commentsArea = null;
+    let commentsToggle = null;
+    let commentsPanel = null;
+    let commentsLoaded = false;
+    let loadComments = async () => {};
+    let commentStatus = null;
 
     if (post.comments_enabled) {
-      commentsArea = document.createElement("div");
-      commentsArea.className = "comments-area";
+      commentsToggle = document.createElement("button");
+      commentsToggle.type = "button";
+      commentsToggle.className = "comments-toggle";
+      commentsToggle.setAttribute("aria-expanded", "false");
+      commentsToggle.textContent = "♡ Comments";
+      actions.append(commentsToggle);
 
-      const commentsTitle = document.createElement("h3");
-      commentsTitle.textContent = "♡ Comments";
+      commentsPanel = document.createElement("div");
+      commentsPanel.className = "comments-panel";
+      commentsPanel.hidden = true;
 
-      const commentsList = document.createElement("div");
-      commentsList.className = "comments-list";
+      const list = document.createElement("div");
+      list.className = "comments-list";
 
-      const commentForm = document.createElement("form");
-      commentForm.className = "comment-form";
+      const form = document.createElement("form");
+      form.className = "comment-form";
 
-      const commentInput = document.createElement("textarea");
-      commentInput.placeholder = "Write a lovely comment...";
-      commentInput.maxLength = 1000;
-      commentInput.required = true;
+      const input = document.createElement("textarea");
+      input.placeholder = "Write a lovely comment…";
+      input.maxLength = 1000;
+      input.required = true;
 
-      const commentButton = document.createElement("button");
-      commentButton.type = "submit";
-      commentButton.textContent = "Post comment ♡";
+      const submit = document.createElement("button");
+      submit.type = "submit";
+      submit.textContent = "Post ♡";
 
-      const commentStatus = document.createElement("p");
+      commentStatus = document.createElement("p");
       commentStatus.className = "interaction-status";
 
-      commentForm.append(commentInput, commentButton);
-      commentsArea.append(
-        commentsTitle,
-        commentsList,
-        commentForm,
-        commentStatus
-      );
+      form.append(input, submit);
+      commentsPanel.append(list, form, commentStatus);
+      area.append(actions, commentsPanel);
 
-      interactionArea.append(commentsArea);
-
-      commentForm.addEventListener("submit", async event => {
-        event.preventDefault();
-
-        const { data: sessionData } = await supabase.auth.getSession();
-        const session = sessionData.session;
-
-        if (!session) {
-          commentStatus.textContent = "Please log in to comment ♡";
-          return;
-        }
-
-        const content = commentInput.value.trim();
-        if (!content) return;
-
-        commentButton.disabled = true;
-        commentStatus.textContent = "Sending...";
-
-        try {
-          const { data: profile, error: profileError } = await supabase
-            .from("profiles")
-            .select("username")
-            .eq("id", session.user.id)
-            .single();
-
-          if (profileError) throw profileError;
-
-          const { error } = await supabase
-            .from("blog_comments")
-            .insert({
-              post_id: post.id,
-              user_id: session.user.id,
-              username: profile.username,
-              content
-            });
-
-          if (error) throw error;
-
-          commentInput.value = "";
-          commentStatus.textContent = "Comment posted! ♡";
-          await loadComments();
-        } catch (error) {
-          console.error("Comment error:", error);
-          commentStatus.textContent = "Could not post comment. Please try again.";
-        } finally {
-          commentButton.disabled = false;
-        }
-      });
-
-      async function loadComments() {
-        commentsList.replaceChildren();
+      loadComments = async () => {
+        list.replaceChildren();
 
         const { data, error } = await supabase
           .from("blog_comments")
@@ -209,11 +171,12 @@ function createPost(post) {
 
         if (error) {
           console.error("Could not load comments:", error);
+          list.textContent = "Comments could not be loaded right now.";
           return;
         }
 
-        if (!data.length) {
-          commentsList.textContent = "No comments yet ♡";
+        if (!data || data.length === 0) {
+          list.textContent = "No comments yet ♡";
           return;
         }
 
@@ -221,28 +184,95 @@ function createPost(post) {
           const item = document.createElement("div");
           item.className = "comment-item";
 
-          const author = document.createElement("strong");
-          author.textContent = comment.username;
+          const name = document.createElement("strong");
+          name.textContent = comment.username;
 
-          const text = document.createElement("p");
-          text.textContent = comment.content;
+          const body = document.createElement("p");
+          body.textContent = comment.content;
 
-          item.append(author, text);
-          commentsList.append(item);
+          item.append(name, body);
+          list.append(item);
         });
-      }
 
-      await loadComments();
+        commentsToggle.textContent = `♡ Comments (${data.length})`;
+      };
 
-      const { data: commentSession } = await supabase.auth.getSession();
+      commentsToggle.addEventListener("click", async () => {
+        const opening = commentsPanel.hidden;
+        commentsPanel.hidden = !opening;
+        commentsToggle.setAttribute("aria-expanded", String(opening));
 
-      if (!commentSession.session) {
-        commentInput.placeholder = "Log in to leave a comment ♡";
-      }
+        if (opening && !commentsLoaded) {
+          await loadComments();
+          commentsLoaded = true;
+        }
+      });
+
+      form.addEventListener("submit", async event => {
+        event.preventDefault();
+
+        const content = input.value.trim();
+        if (!content) return;
+
+        submit.disabled = true;
+        commentStatus.textContent = "Sending…";
+
+        try {
+          const { data: sessionData, error: sessionError } =
+            await supabase.auth.getSession();
+
+          if (sessionError) throw sessionError;
+
+          const session = sessionData.session;
+
+          if (!session) {
+            commentStatus.textContent = "Please log in to comment ♡";
+            return;
+          }
+
+          const { data: profile, error: profileError } = await supabase
+            .from("profiles")
+            .select("username")
+            .eq("id", session.user.id)
+            .single();
+
+          if (profileError) throw profileError;
+
+          const { error: insertError } = await supabase
+            .from("blog_comments")
+            .insert({
+              post_id: post.id,
+              user_id: session.user.id,
+              username: profile.username,
+              content
+            });
+
+          if (insertError) throw insertError;
+
+          input.value = "";
+          commentStatus.textContent = "Comment posted! ♡";
+          await loadComments();
+          commentsLoaded = true;
+
+        } catch (error) {
+          console.error("Comment error details:", error);
+          commentStatus.textContent =
+            error.message || "Could not post comment. Please try again.";
+        } finally {
+          submit.disabled = false;
+        }
+      });
+
+    } else {
+      area.append(actions);
     }
 
-    // LOAD LIKES
-    async function loadLikes() {
+    const likeStatus = document.createElement("span");
+    likeStatus.className = "interaction-status like-status";
+    area.append(likeStatus);
+    article.append(area);
+
+    async function refreshLikes() {
       const { data, error } = await supabase
         .from("blog_likes")
         .select("user_id")
@@ -250,33 +280,41 @@ function createPost(post) {
 
       if (error) {
         console.error("Could not load likes:", error);
+        likeCount.textContent = "0";
         return;
       }
 
-      likeCount.textContent = ` (${data.length})`;
+      likeCount.textContent = String(data.length);
 
       const { data: sessionData } = await supabase.auth.getSession();
       const userId = sessionData.session?.user.id;
+      const liked = Boolean(
+        userId && data.some(item => item.user_id === userId)
+      );
 
-      const liked = userId && data.some(like => like.user_id === userId);
-
-      likeLabel.textContent = liked ? "♥ Liked" : "♡ Like";
-      likeButton.classList.toggle("liked", Boolean(liked));
+      likeButton.classList.toggle("liked", liked);
+      likeButton.setAttribute("aria-pressed", String(liked));
+      likeButton.firstChild.textContent = liked ? "♥ " : "♡ ";
     }
 
     likeButton.addEventListener("click", async () => {
-      const { data: sessionData } = await supabase.auth.getSession();
-      const session = sessionData.session;
-
-      if (!session) {
-        likeStatus.textContent = "Please log in to like posts ♡";
-        return;
-      }
-
       likeButton.disabled = true;
+      likeStatus.textContent = "";
 
       try {
-        const { data: existingLike, error: findError } = await supabase
+        const { data: sessionData, error: sessionError } =
+          await supabase.auth.getSession();
+
+        if (sessionError) throw sessionError;
+
+        const session = sessionData.session;
+
+        if (!session) {
+          likeStatus.textContent = "Log in to like posts ♡";
+          return;
+        }
+
+        const { data: existing, error: findError } = await supabase
           .from("blog_likes")
           .select("id")
           .eq("post_id", post.id)
@@ -285,11 +323,11 @@ function createPost(post) {
 
         if (findError) throw findError;
 
-        if (existingLike) {
+        if (existing) {
           const { error } = await supabase
             .from("blog_likes")
             .delete()
-            .eq("id", existingLike.id);
+            .eq("id", existing.id);
 
           if (error) throw error;
         } else {
@@ -303,24 +341,18 @@ function createPost(post) {
           if (error) throw error;
         }
 
-        likeStatus.textContent = "";
-        await loadLikes();
+        await refreshLikes();
+
       } catch (error) {
         console.error("Like error:", error);
-        likeStatus.textContent = "Could not update like. Please try again.";
+        likeStatus.textContent = error.message || "Could not update like.";
       } finally {
         likeButton.disabled = false;
       }
     });
 
-    article.append(interactionArea);
-    await loadLikes();
+    refreshLikes();
   }
-
-  return article;
-}
-
-
 
   data.forEach(post => {
     if (post.category === "gossip") {
@@ -400,17 +432,15 @@ if (contactForm) {
     const submitButton = contactForm.querySelector('button[type="submit"]');
     const formData = new FormData(contactForm);
 
-
-const message = {
-  initials: formData.get("initials").trim(),
-  country: formData.get("country").trim() || null,
-  subject: formData.get("subject").trim(),
-  category: formData.get("category"),
-  message: formData.get("message").trim(),
-  comments_enabled: formData.get("comments_enabled") === "on",
-  status: "pending"
-};
-
+    const message = {
+      initials: formData.get("initials").trim(),
+      country: formData.get("country").trim() || null,
+      subject: formData.get("subject").trim(),
+      category: formData.get("category"),
+      message: formData.get("message").trim(),
+      comments_enabled: formData.get("comments_enabled") === "on",
+      status: "pending"
+    };
 
     if (!window.blogSupabase) {
       status.textContent = "Something went wrong. Please try again later.";
@@ -430,9 +460,7 @@ const message = {
       status.textContent = "Your message has been received! Thank you ♡";
       contactForm.reset();
 
-      if (messageBox) {
-        messageBox.style.height = "";
-      }
+      if (messageBox) messageBox.style.height = "";
     } catch (error) {
       console.error("Message submission error:", error);
       status.textContent = "Oops! Your message couldn't be sent. Please try again.";
@@ -442,16 +470,13 @@ const message = {
   });
 }
 
-
 let accountUpdateNumber = 0;
 
 async function updateAccountArea() {
   const accountArea = document.getElementById("account-area");
-
   if (!accountArea || !window.blogSupabase) return;
 
   const updateNumber = ++accountUpdateNumber;
-
   const { data } = await window.blogSupabase.auth.getSession();
   const session = data.session;
 
@@ -490,10 +515,7 @@ async function updateAccountArea() {
 
   logout.addEventListener("click", async () => {
     const { error } = await window.blogSupabase.auth.signOut();
-
-    if (error) {
-      alert("Could not log out. Please try again.");
-    }
+    if (error) alert("Could not log out. Please try again.");
   });
 
   accountArea.append(welcome, logout);
@@ -501,8 +523,8 @@ async function updateAccountArea() {
 
 updateAccountArea();
 
-window.blogSupabase.auth.onAuthStateChange(() => {
-  updateAccountArea();
-});
-
-
+if (window.blogSupabase) {
+  window.blogSupabase.auth.onAuthStateChange(() => {
+    updateAccountArea();
+  });
+}
